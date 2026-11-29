@@ -4,6 +4,8 @@ Projectivy Launcher (https://github.com/spocky/miproja1) и LTvLauncher (https:/
 GPL-3.0) в приложение не входят: по запросу пользователя программа скачивает APK выбранного лаунчера
 с GitHub Releases автора и устанавливает на устройство.
 
+CleanYourTV Launcher 3.6 (MIT, данные о лицензиях в [репозитории ЧистыйТВ](https://github.com/by-sonic/chistytv/tree/android-v1.0.10/data/licenses/CleanYourTV)) скачивается из выпуска ЧистыйТВ по запросу пользователя.
+
 ## ЧистыйТВ — база пакетов и правила защиты
 
 Файл `Assets/Data/chistytv-packages.json` и список защищённых пакетов в `Services/PackageAdvisor.cs`
@@ -41,9 +43,9 @@ SOFTWARE.
 
 Файл `Assets/Data/cleanyourtv-packages.json` собран скриптом `tools/import-cleanyourtv.py` из списков
 `examples/*/debloat.txt` проекта [CleanYourTV](https://github.com/Gathin23/cleanyourtv)
-(коммит `311a34b164034514fb1fe0bd526a32b1b46f9070`). Оттуда же — правила защиты главного экрана, системных пакетов (`CORE_RE`) и
+(коммит `c8568fd4e41bbf9504ca1763273d8a218d657a83`). Оттуда же — правила защиты главного экрана, системных пакетов (`CORE_RE`) и
 входов HDMI/AV (`tools/disable.sh`), проверка после обновления прошивки (`tools/check.py`) и каталог
-пакетов аудита приватности (`tools/privacy.py`), переписанные на C#.
+пакетов аудита приватности (`tools/privacy.py`), переписанные на C#. Восстановление штатного главного экрана и исключение рекламных сервисов из поиска лаунчеров основаны на изменениях ЧистыйТВ 0.2.10–0.2.12.
 
 ```
 MIT License

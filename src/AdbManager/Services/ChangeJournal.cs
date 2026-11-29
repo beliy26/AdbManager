@@ -16,6 +16,7 @@ public sealed class ChangeJournal
 {
     public const string DnsKey = "private_dns";
     public const string HomeKey = "home_activity";
+    public const string KeyboardKey = "default_input_method";
 
     private static readonly HashSet<string> BackedUpThisSession = [];
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = false };
@@ -62,9 +63,9 @@ public sealed class ChangeJournal
         {
             var entries = group.ToList();
             var last = entries[^1];
-            if (!(last.Action is "freeze" or "dns" or "home" or "install" || (last.Action == "uninstall" && last.System))) continue;
+            if (!(last.Action is "freeze" or "dns" or "home" or "keyboard" or "install" || (last.Action == "uninstall" && last.System))) continue;
 
-            if (last.Action is "dns" or "home")
+            if (last.Action is "dns" or "home" or "keyboard")
             {
                 // Несколько смен подряд: возвращаем настройку, которая была до первой из них.
                 var start = entries.FindLastIndex(e => e.Action == "restore") + 1;

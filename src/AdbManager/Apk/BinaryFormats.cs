@@ -192,12 +192,14 @@ internal static class AxmlParser
                         int a = ext + attrStart + i * attrSize;
                         int nameIdx = Le.I32(d, a + 4);
                         int rawIdx = Le.I32(d, a + 8);
+                        byte valueType = d[a + 15];
+                        uint data = Le.U32(d, a + 16);
                         el.Attributes.Add(new AxmlAttr(
                             pool.Get(nameIdx),
                             (uint)nameIdx < (uint)resIds.Length ? resIds[nameIdx] : 0,
-                            rawIdx >= 0 ? pool.Get(rawIdx) : null,
-                            d[a + 15],
-                            Le.U32(d, a + 16)));
+                            rawIdx >= 0 ? pool.Get(rawIdx) : valueType == ResValueType.String ? pool.Get((int)data) : null,
+                            valueType,
+                            data));
                     }
 
                     if (stack.TryPeek(out var parent)) parent.Children.Add(el);

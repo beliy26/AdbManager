@@ -509,7 +509,7 @@
     <value>Скачать и установить</value>
   </data>
   <data name="DownloadFromGitHubAnd" xml:space="preserve">
-    <value>Скачать с GitHub и установить главный экран для Android TV без рекламы: Projectivy Launcher или LTvLauncher</value>
+    <value>Скачать с GitHub и установить главный экран для Android TV без рекламы: Projectivy Launcher, LTvLauncher или CleanYourTV Launcher</value>
   </data>
   <data name="DownloadPlatformToolsMessage" xml:space="preserve">
     <value>Скачивание platform-tools с dl.google.com…</value>
@@ -710,7 +710,7 @@
     <value>Установка…</value>
   </data>
   <data name="InstallLauncherButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
-    <value>Скачать с GitHub и установить главный экран для Android TV без рекламы: Projectivy Launcher или LTvLauncher</value>
+    <value>Скачать с GitHub и установить главный экран для Android TV без рекламы: Projectivy Launcher, LTvLauncher или CleanYourTV Launcher</value>
   </data>
   <data name="InstallLauncherButton.Label" xml:space="preserve">
     <value>Установить лаунчер…</value>
@@ -779,7 +779,7 @@
     <value>лаунчер не объявил activity главного экрана</value>
   </data>
   <data name="LauncherTvOnlyToolTip" xml:space="preserve">
-    <value>Лаунчеры Projectivy и LTvLauncher — главный экран для Android TV; на телефонах и планшетах не устанавливаются</value>
+    <value>Лаунчеры Projectivy, LTvLauncher и CleanYourTV Launcher — главный экран для Android TV; на телефонах и планшетах не устанавливаются</value>
   </data>
   <data name="LauncherUnavailable" xml:space="preserve">
     <value>не удалось получить выпуск с GitHub</value>
@@ -842,7 +842,7 @@
     <value>На устройстве мало памяти: свободно {0} МБ, нужно около {1} МБ. Очищаю кэш приложений…</value>
   </data>
   <data name="LTvDescription" xml:space="preserve">
-    <value>Открытый лаунчер (GPL-3.0) без рекламных рядов и рекомендаций — его ставит ЧистыйТВ. Минималистичный, с виджетом трафика Wi-Fi и заставкой для OLED. APK под процессор устройства скачивается с GitHub автора. Если на Google TV кнопка Home всё равно открывает штатный экран: на ТВ «Настройки → Специальные возможности → Home Button Fix (LTvLauncher)» — включить.</value>
+    <value>Открытый лаунчер (GPL-3.0) без рекламных рядов и рекомендаций. Минималистичный, с виджетом трафика Wi-Fi и заставкой для OLED. APK под процессор устройства скачивается с GitHub автора. Если на Google TV кнопка Home всё равно открывает штатный экран: на ТВ «Настройки → Специальные возможности → Home Button Fix (LTvLauncher)» — включить.</value>
   </data>
   <data name="MakeHomeFailedPrefix" xml:space="preserve">
     <value> Сделать главным экраном не удалось: </value>
@@ -1637,5 +1637,92 @@
   </data>
   <data name="VpnBlocksFormat" xml:space="preserve">
     <value>Трафик к устройству идёт через «{0}» — VPN на компьютере закрывает доступ к домашней сети. Выключите его или разрешите в нём доступ к локальной сети.</value>
+  </data>
+  <data name="CleanYourTvLauncherDescription" xml:space="preserve">
+    <value>Главный экран без рекламы из CleanYourTV для Android TV 8 и новее. Устанавливается сборка 3.6 из выпуска ЧистыйТВ с проверкой SHA-256.</value>
+  </data>
+  <data name="ApkIntegrityFailed" xml:space="preserve">
+    <value>Контрольная сумма APK не совпала с ожидаемой.</value>
+  </data>
+  <data name="HomeChangeNotApplied" xml:space="preserve">
+    <value>Телевизор не подтвердил смену главного экрана. Выберите главный экран в настройках ТВ и повторите действие.</value>
+  </data>
+  <data name="NoStockHomeAvailable" xml:space="preserve">
+    <value>Штатный главный экран недоступен. Сначала восстановите или включите его.</value>
+  </data>
+  <data name="UndoStockDefaultHome" xml:space="preserve">
+    <value>Вернуть кнопке «Домой» штатный главный экран</value>
+  </data>
+  <data name="PrivacySamba" xml:space="preserve">
+    <value>Samba TV распознаёт изображение на экране, включая сигнал HDMI, для подбора рекламы.</value>
+  </data>
+  <data name="PrivacySambaUi" xml:space="preserve">
+    <value>Интерфейс согласия на распознавание изображения и настройки приватности Samba TV.</value>
+  </data>
+  <data name="PrivacyTclTtvs" xml:space="preserve">
+    <value>Содержит компонент распознавания изображения Samba TV. На некоторых моделях также обновляет прошивку.</value>
+  </data>
+  <data name="ApkWrongSignerFormat" xml:space="preserve">
+    <value>Сертификат APK не соответствует ожидаемому для {0}.</value>
+  </data>
+  <data name="LeanKeyDescription" xml:space="preserve">
+    <value>Клавиатура для Android TV с русской раскладкой.</value>
+  </data>
+  <data name="GboardBundleFormat" xml:space="preserve">
+    <value>{0} — набор APK. Выберите отдельный APK Gboard.</value>
+  </data>
+  <data name="GboardNotApkFormat" xml:space="preserve">
+    <value>Не удалось прочитать {0} как APK.</value>
+  </data>
+  <data name="GboardWrongPackageFormat" xml:space="preserve">
+    <value>В {0} не найден пакет Gboard.</value>
+  </data>
+  <data name="GboardNotGoogleFormat" xml:space="preserve">
+    <value>В {0} не найден сертификат Google.</value>
+  </data>
+  <data name="InstallKeyboardButton.Label" xml:space="preserve">
+    <value>Установить клавиатуру…</value>
+  </data>
+  <data name="InstallKeyboardButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Установить LeanKey или Gboard на Android TV</value>
+  </data>
+  <data name="KeyboardTvOnly" xml:space="preserve">
+    <value>Установка клавиатуры доступна для Android TV.</value>
+  </data>
+  <data name="GboardFromFile" xml:space="preserve">
+    <value>Gboard из файла</value>
+  </data>
+  <data name="GboardFileDescription" xml:space="preserve">
+    <value>Выберите отдельный APK Gboard для вашего телевизора.</value>
+  </data>
+  <data name="MakeDefaultKeyboard" xml:space="preserve">
+    <value>Сделать клавиатурой по умолчанию</value>
+  </data>
+  <data name="KeyboardContinue" xml:space="preserve">
+    <value>Продолжить</value>
+  </data>
+  <data name="KeyboardPreviousUnknown" xml:space="preserve">
+    <value>Не удалось определить прежнюю клавиатуру. Выберите новую клавиатуру в настройках ТВ.</value>
+  </data>
+  <data name="KeyboardSwitchFailed" xml:space="preserve">
+    <value>Телевизор не подтвердил смену клавиатуры.</value>
+  </data>
+  <data name="KeyboardStillActive" xml:space="preserve">
+    <value>Эта клавиатура активна. Сначала выберите другую клавиатуру.</value>
+  </data>
+  <data name="KeyboardImeUnavailable" xml:space="preserve">
+    <value>Не удалось найти установленную клавиатуру в списке методов ввода ТВ.</value>
+  </data>
+  <data name="UndoKeyboardFormat" xml:space="preserve">
+    <value>Вернуть прежнюю клавиатуру {0} ({1:g})</value>
+  </data>
+  <data name="KeyboardInstalledFormat" xml:space="preserve">
+    <value>Клавиатура {0} установлена.</value>
+  </data>
+  <data name="KeyboardDefaultChanged" xml:space="preserve">
+    <value>Она выбрана клавиатурой по умолчанию.</value>
+  </data>
+  <data name="LeanKeyWrongPackage" xml:space="preserve">
+    <value>Скачанный APK не содержит пакет LeanKey.</value>
   </data>
 </root>

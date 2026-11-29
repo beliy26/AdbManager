@@ -57,7 +57,7 @@ ADB Manager — бесплатная программа с открытым ко
 **Очистка от рекламы и телеметрии**
 - **Колонка «Совет»** — «Можно отключить» (реклама, телеметрия, демо), «По желанию», «Не трогать», «Защищено». Источники:
   - база [ЧистогоТВ](https://github.com/by-sonic/chistytv); платформа (Яндекс ТВ, Салют ТВ, Xiaomi, TCL, Haier, Hisense, Google TV) определяется автоматически;
-  - списки отключения [CleanYourTV](https://github.com/Gathin23/cleanyourtv) для 490+ моделей ТВ (TCL, Xiaomi, Sony, Philips, Hisense, Fire TV…) — 1 800+ пакетов с пояснениями;
+  - списки отключения [CleanYourTV](https://github.com/Gathin23/cleanyourtv) для 520+ моделей ТВ (TCL, Xiaomi, Sony, Philips, Hisense, Fire TV…) — 1 900+ пакетов с пояснениями;
   - свой список рекламных и шпионских предустановок телефонов: скрытые установщики Facebook и AppCloud, Samsung Free / Global Goals / Visit In, системная реклама и телеметрия Xiaomi и OPPO, «очистители».
 - «Отметить → Рекомендуемые к отключению» отмечает всё с советом «Можно отключить».
 - **Защита**: критичные системные пакеты (системный интерфейс, настройки, телефония, Wi-Fi, Bluetooth, клавиатура, установщик, Google Play, WebView…) программа не даст заморозить или удалить. Также защищены текущий **главный экран**, если другого лаунчера нет, и **входы ТВ** — пакеты, обслуживающие HDMI/AV/тюнер: если их отключить, вход показывает «Нет сигнала».
@@ -76,7 +76,8 @@ ADB Manager — бесплатная программа с открытым ко
 ![Меню «…»: откат, проверка после прошивки, лаунчер, аудит, DNS, снимок экрана](docs/images/more-menu.png)
 
 **Для телевизоров**
-- **Лаунчер для ТВ** — «… → Установить лаунчер…», на выбор [Projectivy Launcher](https://github.com/spocky/miproja1/releases) или [LTvLauncher](https://github.com/leanbitlab-org/LtvLauncher/releases) (открытый, GPL-3.0; его ставит ЧистыйТВ; APK под процессор устройства): последняя версия главного экрана для Android TV без рекламы скачивается с GitHub, устанавливается и по желанию становится главным экраном (`cmd package set-home-activity`). Установку и смену главного экрана можно отменить через «Вернуть как было». На телефонах и планшетах пункт неактивен.
+- **Лаунчер для ТВ** — «… → Установить лаунчер…». Доступны [Projectivy Launcher](https://github.com/spocky/miproja1/releases), [LTvLauncher](https://github.com/leanbitlab-org/LtvLauncher/releases) и [CleanYourTV Launcher 3.6](https://github.com/by-sonic/chistytv/releases/tag/android-v1.0.10) (Android TV 8 и новее, загрузка с проверкой SHA-256). Установленный лаунчер можно назначить главным экраном. «Вернуть как было» может вернуть кнопке «Домой» штатный главный экран, даже если смена лаунчера не записана в локальном журнале.
+- **Клавиатура для ТВ** — «… → Установить клавиатуру…». Можно скачать [LeanKey](https://github.com/yuliskov/LeanKeyboard/releases) с GitHub или выбрать отдельный APK Gboard. Назначение клавиатуры по умолчанию включается в диалоге установки. «Вернуть как было» восстанавливает прежнюю клавиатуру.
 - **Снимок экрана устройства** в PNG.
 - **Состояние устройства** («… → Состояние устройства…»): модель, версия Android и патч безопасности, процессор и экран; загрузка процессора, частоты ядер и самые активные процессы; оперативная память, свободное место, батарея и температуры. Можно обновлять автоматически каждые 3 секунды.
 
@@ -159,7 +160,7 @@ Android не разрешает adb менять состояние `DISABLED_UN
 | Проект | Лицензия | Что взято |
 |---|---|---|
 | [by-sonic/chistytv](https://github.com/by-sonic/chistytv) — ЧистыйТВ | MIT | База пакетов (`Assets/Data/chistytv-packages.json`), правила защиты критичных пакетов, идеи бэкапа с откатом, поиска устройств в сети, частного DNS с проверкой интернета, журнала на ТВ, очистки кэша перед установкой и запасных источников adb |
-| [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) — CleanYourTV | MIT | Списки отключения для 490+ моделей ТВ (`Assets/Data/cleanyourtv-packages.json`), защита главного экрана и входов ТВ, проверка после обновления прошивки, каталог аудита приватности |
+| [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) — CleanYourTV | MIT | Списки отключения для 520+ моделей ТВ (`Assets/Data/cleanyourtv-packages.json`), защита главного экрана и входов ТВ, проверка после обновления прошивки, каталог аудита приватности |
 | [spocky/miproja1](https://github.com/spocky/miproja1) — Projectivy Launcher | — | Не входит в приложение: последняя версия APK скачивается с GitHub Releases автора по запросу пользователя |
 | [leanbitlab-org/LtvLauncher](https://github.com/leanbitlab-org/LtvLauncher) — LTvLauncher | GPL-3.0 | Не входит в приложение: последняя версия APK скачивается с GitHub Releases автора по запросу пользователя |
 | [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) | Google | `adb.exe`; если не найден, скачивается с dl.google.com |
@@ -197,7 +198,7 @@ src/AdbManager/            исходники приложения
     PackageAdvisor.cs      советы из базы и защита критичных пакетов
     ChangeJournal.cs       журнал изменений и бэкапы по устройству
     NetworkScanner.cs      поиск устройств в сети, проверка маршрута через VPN
-    LauncherInstaller.cs   загрузка лаунчеров для ТВ (Projectivy, LTvLauncher) с GitHub Releases
+    LauncherInstaller.cs   загрузка лаунчеров для ТВ с GitHub
     UpdateChecker.cs       проверка новой версии программы
     McpServer.cs           MCP-сервер (Streamable HTTP, JSON-RPC) на localhost
     DeviceStatus.cs        состояние устройства (окно и MCP): процессор, память, место, батарея

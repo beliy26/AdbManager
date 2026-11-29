@@ -537,14 +537,46 @@ public sealed class AdbService
 
         var current = Components(parts.ElementAtOrDefault(0)).LastOrDefault();
         if (current?.StartsWith("android/", StringComparison.Ordinal) == true) current = null; // окно выбора лаунчера
-        return (current, Components(parts.ElementAtOrDefault(1)));
+        return (current, Components(parts.ElementAtOrDefault(1)).Where(c => !NotALauncherRe.IsMatch(c)).ToList());
     }
 
     /// <summary>Делает activity главным экраном (<c>cmd package set-home-activity</c>, Android 7+).</summary>
     public async Task<AdbResult> SetHomeActivityAsync(string serial, string component)
     {
         var r = await RunOnDeviceAsync(serial, "shell", "cmd", "package", "set-home-activity", component);
-        return r.Output.Contains("Success", StringComparison.OrdinalIgnoreCase) ? r : new AdbResult(r.ExitCode == 0 ? 1 : r.ExitCode, "", r.Text);
+        if (!r.Success || !r.Output.Contains("Success", StringComparison.OrdinalIgnoreCase))
+            return new AdbResult(r.ExitCode == 0 ? 1 : r.ExitCode, "", r.Text);
+
+        static string Normalize(string value)
+        {
+            var slash = value.IndexOf('/');
+            return slash >= 0 && slash + 1 < value.Length && value[slash + 1] == '.'
+                ? value.Insert(slash + 1, value[..slash])
+                : value;
+        }
+
+        var (current, _) = await GetHomeActivitiesAsync(serial);
+        return current is not null && Normalize(current) == Normalize(component)
+            ? r
+            : new AdbResult(1, "", Res.Get("HomeChangeNotApplied"));
+    }
+
+    public async Task<AdbResult> RestoreStockHomeAsync(string serial, string originalHomePackage, PackageAdvisor advisor)
+    {
+        var (current, candidates) = await GetHomeActivitiesAsync(serial);
+        if (current is not null && current.Split('/')[0] != originalHomePackage)
+            return new AdbResult(0, "", "");
+
+        var system = await RunAsync(["-s", serial, "shell", "pm", "list", "packages", "-s", "-e"], quiet: true);
+        if (!system.Success) return system;
+        var enabled = system.Output.Split('\n').Select(l => l.Trim())
+            .Where(l => l.StartsWith("package:", StringComparison.Ordinal)).Select(l => l[8..]).ToHashSet();
+        enabled.ExceptWith(TvLauncher.All.Select(l => l.Package));
+        var stock = candidates.Where(c => enabled.Contains(c.Split('/')[0]))
+            .OrderByDescending(c => advisor.IsKnownStockHome(c.Split('/')[0])).FirstOrDefault();
+        return stock is null
+            ? new AdbResult(1, "", Res.Get("NoStockHomeAvailable"))
+            : await SetHomeActivityAsync(serial, stock);
     }
 
 
@@ -680,6 +712,43 @@ public sealed class AdbService
 
     public Task<AdbResult> PutSettingAsync(string serial, string ns, string key, string value) =>
         RunOnDeviceAsync(serial, "shell", "settings", "put", ns, key, value);
+
+    private static readonly System.Text.RegularExpressions.Regex KeyboardIdRe =
+        new(@"\A[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+/[A-Za-z0-9_.$]+\z",
+            System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    public async Task<string?> GetCurrentKeyboardAsync(string serial)
+    {
+        var result = await RunAsync(["-s", serial, "shell", "settings", "get", "secure", ChangeJournal.KeyboardKey], quiet: true);
+        if (!result.Success) throw new IOException(result.Text);
+        var component = result.Output.Trim();
+        return KeyboardIdRe.IsMatch(component) ? component : null;
+    }
+
+    public async Task<string?> FindKeyboardAsync(string serial, string package)
+    {
+        var result = await RunOnDeviceAsync(serial, "shell", "ime", "list", "-a", "-s");
+        if (!result.Success) throw new IOException(result.Text);
+        return result.Output.Split('\n', StringSplitOptions.TrimEntries)
+            .FirstOrDefault(id => KeyboardIdRe.IsMatch(id) && id.StartsWith(package + "/", StringComparison.Ordinal));
+    }
+
+    public async Task<AdbResult> SetKeyboardAsync(string serial, string? component)
+    {
+        if (component is null || !KeyboardIdRe.IsMatch(component))
+            return new AdbResult(1, "", Res.Get("KeyboardPreviousUnknown"));
+
+        if (await GetCurrentKeyboardAsync(serial) == component) return new AdbResult(0, "", "");
+
+        // Одинарные кавычки защищают '$' в именах вложенных классов.
+        var quoted = "'" + component + "'";
+        var enabled = await RunOnDeviceAsync(serial, "shell", "ime", "enable", quoted);
+        if (!enabled.Success) return enabled;
+        var result = await RunOnDeviceAsync(serial, "shell", "ime", "set", quoted);
+        return await GetCurrentKeyboardAsync(serial) == component
+            ? new AdbResult(0, result.Output, "")
+            : new AdbResult(1, "", Res.Get("KeyboardSwitchFailed") + " " + result.Text.Trim());
+    }
 
     /// <summary>Процессоры устройства (<c>ro.product.cpu.abilist</c>), основной — первым.</summary>
     public async Task<List<string>> GetAbiListAsync(string serial)

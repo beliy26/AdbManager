@@ -1,6 +1,6 @@
 {
  "source": "https://github.com/Gathin23/cleanyourtv (MIT), examples/*/debloat.txt",
- "commit": "311a34b164034514fb1fe0bd526a32b1b46f9070",
+ "commit": "c8568fd4e41bbf9504ca1763273d8a218d657a83",
  "platforms": [],
  "packages": [
   {
@@ -43,7 +43,14 @@
    "platform": "any",
    "action": "ask",
    "title": "Play Auto Install config: partner apps pushed after setup",
-   "models": 5
+   "models": 6
+  },
+  {
+   "id": "android.autoinstalls.config.MECOOL",
+   "platform": "any",
+   "action": "ask",
+   "title": "android.autoinstalls.config.MECOOL",
+   "models": 1
   },
   {
    "id": "android.autoinstalls.config.OnePlus",
@@ -113,7 +120,7 @@
    "platform": "any",
    "action": "ask",
    "title": "silently installs partner apps",
-   "models": 57
+   "models": 61
   },
   {
    "id": "android.autoinstalls.config.haier.hanyang",
@@ -127,7 +134,7 @@
    "platform": "any",
    "action": "disable",
    "title": "silently installs promoted apps",
-   "models": 1
+   "models": 2
   },
   {
    "id": "android.autoinstalls.config.hisense.hayward",
@@ -168,8 +175,8 @@
    "id": "android.autoinstalls.config.hkc",
    "platform": "any",
    "action": "ask",
-   "title": "PAI partner auto-install stub",
-   "models": 1
+   "title": "same, a Play-installed config stub",
+   "models": 2
   },
   {
    "id": "android.autoinstalls.config.homwee",
@@ -190,7 +197,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Play auto-installs of partner apps",
-   "models": 3
+   "models": 4
   },
   {
    "id": "android.autoinstalls.config.realtek.device",
@@ -211,7 +218,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Play auto-installs of partner apps",
-   "models": 11
+   "models": 12
   },
   {
    "id": "android.autoinstalls.config.sdmc",
@@ -267,7 +274,7 @@
    "platform": "any",
    "action": "ask",
    "title": "partner-app auto installer",
-   "models": 30
+   "models": 32
   },
   {
    "id": "android.autoinstalls.config.technicolor",
@@ -540,7 +547,7 @@
    "platform": "any",
    "action": "ask",
    "title": "on-screen manual",
-   "models": 27
+   "models": 29
   },
   {
    "id": "com.aajtak.firetv",
@@ -568,7 +575,7 @@
    "platform": "any",
    "action": "ask",
    "title": "com.accuweather.android",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.adultswim.firetv",
@@ -603,7 +610,7 @@
    "platform": "any",
    "action": "ask",
    "title": "TV assistant voice stub",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.aksys.jiogamepad",
@@ -708,7 +715,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Prime Video",
-   "models": 66
+   "models": 67
   },
   {
    "id": "com.amazon.aria",
@@ -1674,14 +1681,14 @@
    "platform": "any",
    "action": "disable",
    "title": "Privacy Sandbox ad services",
-   "models": 88
+   "models": 90
   },
   {
    "id": "com.android.backupconfirm",
    "platform": "any",
    "action": "ask",
    "title": "backup confirmation dialogs",
-   "models": 21
+   "models": 22
   },
   {
    "id": "com.android.bips",
@@ -1719,6 +1726,13 @@
    "models": 2
   },
   {
+   "id": "com.android.calendar",
+   "platform": "any",
+   "action": "ask",
+   "title": "AOSP calendar",
+   "models": 1
+  },
+  {
    "id": "com.android.calllogbackup",
    "platform": "any",
    "action": "ask",
@@ -1730,7 +1744,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Camera, no camera on this box",
-   "models": 14
+   "models": 16
   },
   {
    "id": "com.android.cameraextensions",
@@ -1772,42 +1786,56 @@
    "platform": "any",
    "action": "ask",
    "title": "WearOS pairing",
-   "models": 4
+   "models": 5
+  },
+  {
+   "id": "com.android.contacts",
+   "platform": "any",
+   "action": "ask",
+   "title": "AOSP contacts",
+   "models": 1
+  },
+  {
+   "id": "com.android.core.process",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.android.core.process",
+   "models": 1
   },
   {
    "id": "com.android.cts.ctsshim",
    "platform": "any",
    "action": "ask",
    "title": "Android test shim",
-   "models": 18
+   "models": 22
   },
   {
    "id": "com.android.cts.priv.ctsshim",
    "platform": "any",
    "action": "ask",
    "title": "Android test shim",
-   "models": 17
+   "models": 21
   },
   {
    "id": "com.android.deskclock",
    "platform": "any",
    "action": "ask",
-   "title": "com.android.deskclock",
-   "models": 1
+   "title": "AOSP clock",
+   "models": 2
   },
   {
    "id": "com.android.dreams.basic",
    "platform": "any",
    "action": "ask",
    "title": "stock \"colors\" screensaver",
-   "models": 37
+   "models": 43
   },
   {
    "id": "com.android.dreams.phototable",
    "platform": "any",
    "action": "ask",
-   "title": "com.android.dreams.phototable",
-   "models": 3
+   "title": "photo-table screensaver",
+   "models": 4
   },
   {
    "id": "com.android.dreams.web",
@@ -1821,7 +1849,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Dynamic System Updates",
-   "models": 23
+   "models": 24
   },
   {
    "id": "com.android.egg",
@@ -1842,14 +1870,14 @@
    "platform": "any",
    "action": "ask",
    "title": "federated learning for the above",
-   "models": 78
+   "models": 79
   },
   {
    "id": "com.android.gallery3d",
    "platform": "any",
    "action": "ask",
    "title": "legacy photo viewer",
-   "models": 18
+   "models": 21
   },
   {
    "id": "com.android.health.connect.backuprestore",
@@ -1891,7 +1919,7 @@
    "platform": "any",
    "action": "ask",
    "title": "internal HTML viewer",
-   "models": 26
+   "models": 27
   },
   {
    "id": "com.android.icore",
@@ -1953,8 +1981,8 @@
    "id": "com.android.music",
    "platform": "any",
    "action": "ask",
-   "title": "com.android.music",
-   "models": 9
+   "title": "Android's stock music player, superseded on this box",
+   "models": 10
   },
   {
    "id": "com.android.musicfx",
@@ -1989,7 +2017,7 @@
    "platform": "any",
    "action": "disable",
    "title": "on-device ad personalisation",
-   "models": 81
+   "models": 82
   },
   {
    "id": "com.android.onetimeinitializer",
@@ -2017,7 +2045,7 @@
    "platform": "any",
    "action": "ask",
    "title": "printing",
-   "models": 144
+   "models": 156
   },
   {
    "id": "com.android.protips",
@@ -2038,21 +2066,21 @@
    "platform": "any",
    "action": "ask",
    "title": "calendar provider",
-   "models": 39
+   "models": 43
   },
   {
    "id": "com.android.providers.contacts",
    "platform": "any",
    "action": "ask",
    "title": "contacts provider",
-   "models": 14
+   "models": 15
   },
   {
    "id": "com.android.providers.userdictionary",
    "platform": "any",
    "action": "ask",
    "title": "user dictionary",
-   "models": 8
+   "models": 10
   },
   {
    "id": "com.android.proxyhandler",
@@ -2073,21 +2101,21 @@
    "platform": "any",
    "action": "ask",
    "title": "Secure Element (eSIM, NFC payments). This TV has",
-   "models": 11
+   "models": 12
   },
   {
    "id": "com.android.settings.intelligence",
    "platform": "any",
    "action": "ask",
-   "title": "the search box inside Settings; the menus keep working",
-   "models": 13
+   "title": "suggestions in Settings",
+   "models": 15
   },
   {
    "id": "com.android.sharedstoragebackup",
    "platform": "any",
    "action": "ask",
    "title": "shared-storage backup transport",
-   "models": 20
+   "models": 21
   },
   {
    "id": "com.android.simappdialog",
@@ -2115,21 +2143,21 @@
    "platform": "any",
    "action": "ask",
    "title": "com.android.soundrecorder",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.android.tcl.messagebox",
    "platform": "any",
    "action": "ask",
    "title": "image-message popup receiver",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.android.toofifi",
    "platform": "any",
    "action": "ask",
    "title": "FeituHtc cast receiver hub (welcome autostart, PIN)",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.android.traceur",
@@ -2143,7 +2171,7 @@
    "platform": "any",
    "action": "disable",
    "title": "feedback consent prompt",
-   "models": 103
+   "models": 106
   },
   {
    "id": "com.android.uwb.resources",
@@ -2164,14 +2192,14 @@
    "platform": "any",
    "action": "ask",
    "title": "live wallpaper picker",
-   "models": 8
+   "models": 10
   },
   {
    "id": "com.android.wallpaperbackup",
    "platform": "any",
    "action": "ask",
    "title": "wallpaper backup agent",
-   "models": 35
+   "models": 40
   },
   {
    "id": "com.android.wallpapercropper",
@@ -2191,8 +2219,8 @@
    "id": "com.android.wechathci",
    "platform": "any",
    "action": "ask",
-   "title": "voice handwriting input engine",
-   "models": 1
+   "title": "WeChat HCI",
+   "models": 2
   },
   {
    "id": "com.android.ytb",
@@ -2304,14 +2332,14 @@
    "platform": "any",
    "action": "ask",
    "title": "\"S-Channel\" content rows on Home",
-   "models": 7
+   "models": 8
   },
   {
    "id": "com.apps.clear",
    "platform": "any",
    "action": "ask",
    "title": "\"TV Booster\" cleaner",
-   "models": 6
+   "models": 7
   },
   {
    "id": "com.apps.eshow",
@@ -2325,7 +2353,7 @@
    "platform": "any",
    "action": "disable",
    "title": "ShowService overlay, demo stickers",
-   "models": 10
+   "models": 11
   },
   {
    "id": "com.apps.esticker3",
@@ -2353,13 +2381,20 @@
    "platform": "any",
    "action": "ask",
    "title": "SCBC data-consent agent",
-   "models": 9
+   "models": 10
   },
   {
    "id": "com.apps.mk.gameui",
    "platform": "any",
    "action": "ask",
    "title": "com.apps.mk.gameui",
+   "models": 1
+  },
+  {
+   "id": "com.apps.mk.sk",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.apps.mk.sk",
    "models": 1
   },
   {
@@ -2374,7 +2409,7 @@
    "platform": "any",
    "action": "ask",
    "title": "speed-test app",
-   "models": 6
+   "models": 7
   },
   {
    "id": "com.apps.ota",
@@ -2387,22 +2422,22 @@
    "id": "com.apps.puresound",
    "platform": "any",
    "action": "ask",
-   "title": "com.apps.puresound",
-   "models": 1
+   "title": "\"sound effect\" app: SYSTEM_ALERT_WINDOW + install-referrer hooks",
+   "models": 2
   },
   {
    "id": "com.apps.scast",
    "platform": "any",
    "action": "ask",
    "title": "a second casting receiver alongside FastCast (kept above)",
-   "models": 5
+   "models": 4
   },
   {
    "id": "com.apps.timeclock",
    "platform": "any",
    "action": "ask",
    "title": "WorldClock",
-   "models": 3
+   "models": 4
   },
   {
    "id": "com.apps.tvmanager",
@@ -2423,7 +2458,7 @@
    "platform": "any",
    "action": "ask",
    "title": "TV as a Wi-Fi hotspot",
-   "models": 16
+   "models": 17
   },
   {
    "id": "com.apps.wwalexa",
@@ -2475,10 +2510,31 @@
    "models": 1
   },
   {
+   "id": "com.arris.arus.usbinstaller",
+   "platform": "any",
+   "action": "ask",
+   "title": "ARRIS USB installer; ADB sideloading works without it",
+   "models": 1
+  },
+  {
    "id": "com.arris.bugreport",
    "platform": "any",
    "action": "disable",
-   "title": "com.arris.bugreport",
+   "title": "ARRIS internal bug-reporting tool",
+   "models": 2
+  },
+  {
+   "id": "com.arris.disablepaiapps",
+   "platform": "any",
+   "action": "ask",
+   "title": "ARRIS tool that disables preinstalled apps",
+   "models": 1
+  },
+  {
+   "id": "com.arris.gtvs",
+   "platform": "any",
+   "action": "ask",
+   "title": "ARRIS Google TV service shim",
    "models": 1
   },
   {
@@ -2489,10 +2545,31 @@
    "models": 1
   },
   {
+   "id": "com.arris.oemdata",
+   "platform": "any",
+   "action": "disable",
+   "title": "OEM data collection",
+   "models": 1
+  },
+  {
    "id": "com.arris.quickactions",
    "platform": "any",
    "action": "ask",
    "title": "com.arris.quickactions",
+   "models": 1
+  },
+  {
+   "id": "com.arris.setup",
+   "platform": "any",
+   "action": "ask",
+   "title": "ARRIS setup wizard",
+   "models": 1
+  },
+  {
+   "id": "com.arris.upnpapp",
+   "platform": "any",
+   "action": "ask",
+   "title": "UPnP helper",
    "models": 1
   },
   {
@@ -2514,7 +2591,7 @@
    "platform": "any",
    "action": "ask",
    "title": "HKC_FactoryManager",
-   "models": 4
+   "models": 5
   },
   {
    "id": "com.atmaca.atmretailmode",
@@ -2543,6 +2620,13 @@
    "action": "ask",
    "title": "Baidu SDK service started at boot",
    "models": 2
+  },
+  {
+   "id": "com.bajintech.karaok",
+   "platform": "any",
+   "action": "ask",
+   "title": "karaoke",
+   "models": 1
   },
   {
    "id": "com.beko.tv.channel",
@@ -2599,6 +2683,20 @@
    "action": "ask",
    "title": "Boosteroid cloud gaming",
    "models": 6
+  },
+  {
+   "id": "com.broadcom.dnyhelper",
+   "platform": "any",
+   "action": "ask",
+   "title": "Broadcom DNS helper (not the resolver)",
+   "models": 1
+  },
+  {
+   "id": "com.broadcom.nrdphelper",
+   "platform": "any",
+   "action": "ask",
+   "title": "Netflix Ready Device Platform helper; Netflix works without it",
+   "models": 1
   },
   {
    "id": "com.bruyere.android.solitaire",
@@ -2787,21 +2885,21 @@
    "platform": "any",
    "action": "ask",
    "title": "App Browser",
-   "models": 4
+   "models": 5
   },
   {
    "id": "com.coocaa.demonow.lightining",
    "platform": "any",
    "action": "disable",
    "title": "\"Demo Now\" retail mode",
-   "models": 11
+   "models": 13
   },
   {
    "id": "com.coocaa.educate",
    "platform": "any",
    "action": "ask",
    "title": "Coocaa Education",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.coocaa.factory",
@@ -2828,15 +2926,15 @@
    "id": "com.coocaa.mall",
    "platform": "any",
    "action": "ask",
-   "title": "Shopping portal",
-   "models": 1
+   "title": "shopping portal",
+   "models": 2
   },
   {
    "id": "com.coocaa.messageprovider",
    "platform": "any",
    "action": "ask",
    "title": "Message provider",
-   "models": 4
+   "models": 5
   },
   {
    "id": "com.coocaa.miitee.guard",
@@ -2857,7 +2955,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Online customer service",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.coocaa.os.thememanager",
@@ -2871,7 +2969,7 @@
    "platform": "any",
    "action": "ask",
    "title": "firmware/OTA updates",
-   "models": 2
+   "models": 1
   },
   {
    "id": "com.coocaa.playtvskill",
@@ -2912,8 +3010,8 @@
    "id": "com.coocaa.sysreport",
    "platform": "any",
    "action": "disable",
-   "title": "system telemetry reporting",
-   "models": 3
+   "title": "usage reporting on boot, screen and app install",
+   "models": 4
   },
   {
    "id": "com.coocaa.teampresent",
@@ -2975,8 +3073,8 @@
    "id": "com.coocaa.tvpitv",
    "platform": "any",
    "action": "ask",
-   "title": "PiTV aggregation service",
-   "models": 1
+   "title": "shopping channel",
+   "models": 2
   },
   {
    "id": "com.crackle.androidtv",
@@ -3133,6 +3231,13 @@
    "models": 1
   },
   {
+   "id": "com.cvte.tv.hisenseproductregister",
+   "platform": "any",
+   "action": "ask",
+   "title": "product registration (country select at setup)",
+   "models": 1
+  },
+  {
    "id": "com.cvte.tv.hkcfac",
    "platform": "any",
    "action": "ask",
@@ -3150,15 +3255,8 @@
    "id": "com.cvte.tv.infoprovider",
    "platform": "any",
    "action": "disable",
-   "title": "CVTE device-info and telemetry service",
-   "models": 1
-  },
-  {
-   "id": "com.cvte.tv.launcher",
-   "platform": "any",
-   "action": "ask",
-   "title": "com.cvte.tv.launcher",
-   "models": 1
+   "title": "CVTE device-info / telemetry service",
+   "models": 2
   },
   {
    "id": "com.cvte.tv.launcher.highend",
@@ -3329,6 +3427,13 @@
    "models": 1
   },
   {
+   "id": "com.dianshiyouhua",
+   "platform": "any",
+   "action": "ask",
+   "title": "\"TV optimiser\" cleaner",
+   "models": 1
+  },
+  {
    "id": "com.discovery.dplay",
    "platform": "any",
    "action": "ask",
@@ -3430,8 +3535,8 @@
    "id": "com.droidlogic.videoplayer",
    "platform": "any",
    "action": "ask",
-   "title": "com.droidlogic.videoplayer",
-   "models": 1
+   "title": "\"MoviePlayer\" / Film Oynatıcı, the preloaded player; MX Player stays",
+   "models": 2
   },
   {
    "id": "com.dsi.ant.plugins.antplus",
@@ -3508,6 +3613,13 @@
    "platform": "any",
    "action": "ask",
    "title": "EShare server",
+   "models": 1
+  },
+  {
+   "id": "com.ecosaver.daemon",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.ecosaver.daemon",
    "models": 1
   },
   {
@@ -3620,7 +3732,7 @@
    "platform": "any",
    "action": "ask",
    "title": "factory test app",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.express.fac.test",
@@ -3756,6 +3868,20 @@
    "models": 2
   },
   {
+   "id": "com.fqcx.wb",
+   "platform": "any",
+   "action": "disable",
+   "title": "vendor helper that opens a promo page",
+   "models": 1
+  },
+  {
+   "id": "com.fqcx.welcome",
+   "platform": "any",
+   "action": "disable",
+   "title": "full-screen welcome/promo app at boot",
+   "models": 1
+  },
+  {
    "id": "com.fubo.firetv.screen",
    "platform": "any",
    "action": "ask",
@@ -3879,14 +4005,14 @@
    "platform": "any",
    "action": "ask",
    "title": "Chromecast built-in",
-   "models": 52
+   "models": 55
   },
   {
    "id": "com.google.android.apps.nbu.smartconnect.tv",
    "platform": "any",
    "action": "ask",
    "title": "data-saver VPN",
-   "models": 33
+   "models": 37
   },
   {
    "id": "com.google.android.apps.pixelmigrate",
@@ -3910,11 +4036,18 @@
    "models": 5
   },
   {
+   "id": "com.google.android.apps.turbo",
+   "platform": "any",
+   "action": "ask",
+   "title": "Device Health Services",
+   "models": 1
+  },
+  {
    "id": "com.google.android.apps.tv.dreamx",
    "platform": "any",
    "action": "ask",
    "title": "ambient mode screensaver",
-   "models": 71
+   "models": 76
   },
   {
    "id": "com.google.android.apps.tv.launcherx.overlay",
@@ -3935,14 +4068,14 @@
    "platform": "any",
    "action": "ask",
    "title": "ambient screensaver",
-   "models": 105
+   "models": 107
   },
   {
    "id": "com.google.android.backuptransport",
    "platform": "any",
    "action": "ask",
-   "title": "com.google.android.backuptransport",
-   "models": 3
+   "title": "Google cloud backup transport",
+   "models": 5
   },
   {
    "id": "com.google.android.boot.appsplashscreen",
@@ -3976,8 +4109,8 @@
    "id": "com.google.android.feedback",
    "platform": "any",
    "action": "disable",
-   "title": "Google feedback reporter",
-   "models": 368
+   "title": "Market Feedback Agent",
+   "models": 387
   },
   {
    "id": "com.google.android.googlequicksearchbox",
@@ -4015,46 +4148,53 @@
    "models": 1
   },
   {
+   "id": "com.google.android.instantapps.supervisor",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.google.android.instantapps.supervisor",
+   "models": 1
+  },
+  {
    "id": "com.google.android.katniss",
    "platform": "any",
    "action": "ask",
    "title": "Google Assistant / voice search",
-   "models": 136
+   "models": 144
   },
   {
    "id": "com.google.android.leanbacklauncher.partnercustomizer",
    "platform": "any",
    "action": "ask",
    "title": "partner rows for the Leanback launcher",
-   "models": 21
+   "models": 23
   },
   {
    "id": "com.google.android.leanbacklauncher.partnerwidget",
    "platform": "any",
    "action": "ask",
    "title": "32S6500S unit only",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.google.android.leanbacklauncher.recommendations",
    "platform": "any",
    "action": "disable",
    "title": "recommendations for the Leanback launcher, which is not Home",
-   "models": 43
+   "models": 47
   },
   {
    "id": "com.google.android.marvin.talkback",
    "platform": "any",
    "action": "ask",
    "title": "re-enable if you need the screen reader",
-   "models": 90
+   "models": 95
   },
   {
    "id": "com.google.android.music",
    "platform": "any",
    "action": "ask",
    "title": "Google Play Music (service discontinued)",
-   "models": 26
+   "models": 28
   },
   {
    "id": "com.google.android.ondevicepersonalization.services",
@@ -4068,21 +4208,28 @@
    "platform": "any",
    "action": "ask",
    "title": "one-time setup leftovers",
-   "models": 81
+   "models": 85
   },
   {
    "id": "com.google.android.partnersetup",
    "platform": "any",
    "action": "ask",
    "title": "partner-app attribution",
-   "models": 186
+   "models": 197
   },
   {
    "id": "com.google.android.play.games",
    "platform": "any",
    "action": "ask",
    "title": "Play Games",
-   "models": 288
+   "models": 303
+  },
+  {
+   "id": "com.google.android.printservice.recommendation",
+   "platform": "any",
+   "action": "disable",
+   "title": "com.google.android.printservice.recommendation",
+   "models": 1
   },
   {
    "id": "com.google.android.speech.pumpkin",
@@ -4110,21 +4257,21 @@
    "platform": "any",
    "action": "ask",
    "title": "calendar sync",
-   "models": 150
+   "models": 160
   },
   {
    "id": "com.google.android.syncadapters.contacts",
    "platform": "any",
    "action": "ask",
    "title": "Google Contacts sync",
-   "models": 12
+   "models": 14
   },
   {
    "id": "com.google.android.tts",
    "platform": "any",
    "action": "ask",
    "title": "Google text-to-speech",
-   "models": 39
+   "models": 41
   },
   {
    "id": "com.google.android.tv",
@@ -4138,7 +4285,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Assistant LED service",
-   "models": 35
+   "models": 37
   },
   {
    "id": "com.google.android.tv.axel",
@@ -4152,7 +4299,7 @@
    "platform": "any",
    "action": "disable",
    "title": "bug report uploader",
-   "models": 70
+   "models": 75
   },
   {
    "id": "com.google.android.tv.dfuservice",
@@ -4187,7 +4334,14 @@
    "platform": "any",
    "action": "disable",
    "title": "recommendation rows for the stock launcher",
-   "models": 186
+   "models": 193
+  },
+  {
+   "id": "com.google.android.tvsetup.partnercustomizer",
+   "platform": "any",
+   "action": "ask",
+   "title": "setup wizard partner pages",
+   "models": 1
   },
   {
    "id": "com.google.android.tvtutorials",
@@ -4201,7 +4355,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Play Movies & TV",
-   "models": 202
+   "models": 207
   },
   {
    "id": "com.google.android.voicesearch",
@@ -4229,7 +4383,7 @@
    "platform": "any",
    "action": "ask",
    "title": "YouTube Music",
-   "models": 162
+   "models": 165
   },
   {
    "id": "com.google.android.youtube.tvunplugged",
@@ -4255,9 +4409,9 @@
   {
    "id": "com.haier.activeuser",
    "platform": "any",
-   "action": "ask",
-   "title": "com.haier.activeuser",
-   "models": 1
+   "action": "disable",
+   "title": "active-user stats upload (BOOT_SEND_ACCESSTOKEN, SCREEN_ON)",
+   "models": 2
   },
   {
    "id": "com.haier.aitv",
@@ -4330,10 +4484,24 @@
    "models": 1
   },
   {
+   "id": "com.haier.tv.appversion",
+   "platform": "any",
+   "action": "ask",
+   "title": "Haier app updater with INSTALL_PACKAGES (background app installs)",
+   "models": 1
+  },
+  {
    "id": "com.haier.tv.downloadapk",
    "platform": "any",
    "action": "ask",
    "title": "silently installs pushed preloads",
+   "models": 2
+  },
+  {
+   "id": "com.haier.tv.electag",
+   "platform": "any",
+   "action": "disable",
+   "title": "ad material library: no entry components, silent download perms",
    "models": 1
   },
   {
@@ -4354,15 +4522,15 @@
    "id": "com.haier.tv.intelligentvoice",
    "platform": "any",
    "action": "ask",
-   "title": "com.haier.tv.intelligentvoice",
-   "models": 1
+   "title": "Haier voice assistant",
+   "models": 2
   },
   {
    "id": "com.haier.tv.iotprovider",
    "platform": "any",
    "action": "ask",
-   "title": "com.haier.tv.iotprovider",
-   "models": 1
+   "title": "IoT provider",
+   "models": 2
   },
   {
    "id": "com.haier.tv.kidsmode",
@@ -4372,17 +4540,38 @@
    "models": 1
   },
   {
-   "id": "com.haier.tv.modelintroduction",
+   "id": "com.haier.tv.mic.detect",
    "platform": "any",
    "action": "ask",
-   "title": "com.haier.tv.modelintroduction",
+   "title": "microphone detection",
    "models": 1
+  },
+  {
+   "id": "com.haier.tv.modelintroduction",
+   "platform": "any",
+   "action": "disable",
+   "title": "retail demo mode",
+   "models": 2
   },
   {
    "id": "com.haier.tv.speakingtest",
    "platform": "any",
    "action": "ask",
    "title": "com.haier.tv.speakingtest",
+   "models": 1
+  },
+  {
+   "id": "com.haier.tv.tmallasr",
+   "platform": "any",
+   "action": "ask",
+   "title": "Tmall Genie ASR",
+   "models": 1
+  },
+  {
+   "id": "com.haier.tv.voicemedia",
+   "platform": "any",
+   "action": "ask",
+   "title": "voice media search",
    "models": 1
   },
   {
@@ -4410,8 +4599,8 @@
    "id": "com.haier.uhome.uplustv",
    "platform": "any",
    "action": "ask",
-   "title": "com.haier.uhome.uplustv",
-   "models": 1
+   "title": "U+ cloud TV",
+   "models": 2
   },
   {
    "id": "com.haier.voicehelper",
@@ -4439,7 +4628,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Haier smart-device service",
-   "models": 7
+   "models": 8
   },
   {
    "id": "com.haystack.android",
@@ -4652,6 +4841,13 @@
    "models": 1
   },
   {
+   "id": "com.hikeen.guide",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.hikeen.guide",
+   "models": 1
+  },
+  {
    "id": "com.hikeen.hotelmenu",
    "platform": "any",
    "action": "ask",
@@ -4683,8 +4879,8 @@
    "id": "com.hisense.alexa",
    "platform": "any",
    "action": "ask",
-   "title": "/system/app/HiAlexa",
-   "models": 2
+   "title": "HiAlexa",
+   "models": 3
   },
   {
    "id": "com.hisense.app.logreport",
@@ -4704,22 +4900,22 @@
    "id": "com.hisense.autotest",
    "platform": "any",
    "action": "ask",
-   "title": "factory autotest app (never launch it, see PROMPT.md)",
-   "models": 4
+   "title": "test harness; disabling is fine, never launch it",
+   "models": 5
   },
   {
    "id": "com.hisense.business.ad",
    "platform": "any",
    "action": "disable",
    "title": "ad SDK",
-   "models": 8
+   "models": 9
   },
   {
    "id": "com.hisense.childlock",
    "platform": "any",
    "action": "ask",
-   "title": "child lock",
-   "models": 1
+   "title": "parental lock",
+   "models": 2
   },
   {
    "id": "com.hisense.cloudfalcon",
@@ -4733,62 +4929,69 @@
    "platform": "any",
    "action": "disable",
    "title": "DbxDemo / multi-channel sound demo reels",
-   "models": 7
+   "models": 8
   },
   {
    "id": "com.hisense.electronictutorial",
    "platform": "any",
    "action": "ask",
    "title": "e-manual",
-   "models": 7
+   "models": 8
   },
   {
    "id": "com.hisense.evservice",
    "platform": "any",
-   "action": "disable",
-   "title": "ACR collector (/system/priv-app/acr), watches HDMI too",
-   "models": 3
+   "action": "ask",
+   "title": "Vtp_ACR, viewing-data content recognition",
+   "models": 4
   },
   {
    "id": "com.hisense.familymessage",
    "platform": "any",
    "action": "ask",
    "title": "family message board",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.hisense.fte",
    "platform": "any",
    "action": "ask",
-   "title": "first-time experience",
-   "models": 3
+   "title": "first-time setup hooks",
+   "models": 4
   },
   {
    "id": "com.hisense.hibrowser",
    "platform": "any",
    "action": "ask",
-   "title": "com.hisense.hibrowser",
-   "models": 1
+   "title": "stock browser",
+   "models": 2
   },
   {
    "id": "com.hisense.hitv.das",
    "platform": "any",
    "action": "ask",
    "title": "DasApp: DataReportReceiver only",
-   "models": 7
+   "models": 9
   },
   {
    "id": "com.hisense.hitv.hicloud.account",
    "platform": "any",
    "action": "ask",
-   "title": "HiCloud account manager",
-   "models": 2
+   "title": "HiCloud account",
+   "models": 3
   },
   {
    "id": "com.hisense.hitv.payment",
    "platform": "any",
    "action": "ask",
-   "title": "payment service",
+   "title": "content payment",
+   "models": 2
+  },
+  {
+   "id": "com.hisense.horizontalassistantmenu",
+   "platform": "any",
+   "action": "ask",
+   "title": "assistant menu",
    "models": 1
   },
   {
@@ -4796,7 +4999,7 @@
    "platform": "any",
    "action": "ask",
    "title": "hotel mode menu",
-   "models": 7
+   "models": 9
   },
   {
    "id": "com.hisense.hotelmode",
@@ -4817,21 +5020,21 @@
    "platform": "any",
    "action": "disable",
    "title": "log uploader",
-   "models": 8
+   "models": 9
   },
   {
    "id": "com.hisense.msvoicetome",
    "platform": "any",
    "action": "ask",
    "title": "voice service",
-   "models": 1
+   "models": 3
   },
   {
    "id": "com.hisense.multiscreen.screenhelper",
    "platform": "any",
    "action": "ask",
    "title": "multi-screen helper",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.hisense.myapplication",
@@ -4845,14 +5048,14 @@
    "platform": "any",
    "action": "ask",
    "title": "vendor NAS client",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.hisense.nasservice",
    "platform": "any",
    "action": "ask",
    "title": "vendor NAS background service",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.hisense.odinbrowser",
@@ -4866,14 +5069,21 @@
    "platform": "any",
    "action": "ask",
    "title": "PC screen share",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.hisense.platformreport",
    "platform": "any",
    "action": "disable",
-   "title": "platform data reporter",
-   "models": 7
+   "title": "usage/telemetry reporting",
+   "models": 8
+  },
+  {
+   "id": "com.hisense.prism",
+   "platform": "any",
+   "action": "disable",
+   "title": "analytics / ACR",
+   "models": 1
   },
   {
    "id": "com.hisense.remoteupgrade",
@@ -4887,21 +5097,21 @@
    "platform": "any",
    "action": "disable",
    "title": "ad service",
-   "models": 8
+   "models": 10
   },
   {
    "id": "com.hisense.service.hproxy",
    "platform": "any",
    "action": "ask",
    "title": "LoopingService + network-change receiver, polls forever",
-   "models": 4
+   "models": 5
   },
   {
    "id": "com.hisense.service.message",
    "platform": "any",
    "action": "ask",
    "title": "HiMsgService, the vendor push channel",
-   "models": 10
+   "models": 12
   },
   {
    "id": "com.hisense.singlelisten",
@@ -4914,22 +5124,22 @@
    "id": "com.hisense.smartimages",
    "platform": "any",
    "action": "ask",
-   "title": "HiSmartImage AI photo recognition",
-   "models": 1
+   "title": "cloud artwork",
+   "models": 2
   },
   {
    "id": "com.hisense.storemode",
    "platform": "any",
    "action": "disable",
-   "title": "retail store demo mode",
-   "models": 5
+   "title": "shop demo loop",
+   "models": 6
   },
   {
    "id": "com.hisense.tv.aivirtualassistant",
    "platform": "any",
    "action": "ask",
    "title": "AI virtual assistant character",
-   "models": 1
+   "models": 3
   },
   {
    "id": "com.hisense.tv.b2b",
@@ -4946,18 +5156,25 @@
    "models": 1
   },
   {
+   "id": "com.hisense.tv.dlna",
+   "platform": "any",
+   "action": "ask",
+   "title": "DLNA media renderer",
+   "models": 1
+  },
+  {
    "id": "com.hisense.tv.familyalbum",
    "platform": "any",
    "action": "ask",
    "title": "family album",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.hisense.tv.familycloud",
    "platform": "any",
    "action": "ask",
    "title": "family cloud",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.hisense.tv.fitmirror",
@@ -4998,8 +5215,8 @@
    "id": "com.hisense.tv.protector",
    "platform": "any",
    "action": "ask",
-   "title": "TvProtector \"speedup\" cleaner",
-   "models": 1
+   "title": "DeviceAssistant cleaner and \"turbo mode\"",
+   "models": 2
   },
   {
    "id": "com.hisense.tv.smartsense",
@@ -5013,6 +5230,13 @@
    "platform": "any",
    "action": "ask",
    "title": "SmartsenseService background service",
+   "models": 1
+  },
+  {
+   "id": "com.hisense.tv.videochat",
+   "platform": "any",
+   "action": "ask",
+   "title": "preloaded video chat",
    "models": 1
   },
   {
@@ -5034,13 +5258,27 @@
    "platform": "any",
    "action": "ask",
    "title": "weather card, another content feed",
-   "models": 7
+   "models": 8
   },
   {
    "id": "com.hisense.usbupgrade",
    "platform": "any",
    "action": "ask",
    "title": "com.hisense.usbupgrade",
+   "models": 1
+  },
+  {
+   "id": "com.hisense.vidaaassistant",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.hisense.vidaaassistant",
+   "models": 1
+  },
+  {
+   "id": "com.hisense.voicecontrol",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.hisense.voicecontrol",
    "models": 1
   },
   {
@@ -5083,7 +5321,7 @@
    "platform": "any",
    "action": "ask",
    "title": "HiSpeech AI service",
-   "models": 1
+   "models": 3
   },
   {
    "id": "com.hitv.explore",
@@ -5146,7 +5384,7 @@
    "platform": "any",
    "action": "ask",
    "title": "e-manual",
-   "models": 20
+   "models": 22
   },
   {
    "id": "com.homwee.howtocast",
@@ -5187,15 +5425,15 @@
    "id": "com.homwee.store",
    "platform": "any",
    "action": "disable",
-   "title": "Homwee app store (content + ads)",
-   "models": 20
+   "title": "Changhong store and retail-demo service, not the Play Store",
+   "models": 22
   },
   {
    "id": "com.homwee.upgrade",
    "platform": "any",
    "action": "ask",
-   "title": "vendor app updater, not firmware",
-   "models": 4
+   "title": "vendor app updater, not the firmware; the Play Store still updates apps",
+   "models": 6
   },
   {
    "id": "com.hoppr.androidtv.thumper.prodtv",
@@ -5287,6 +5525,13 @@
    "action": "ask",
    "title": "HTC app store",
    "models": 5
+  },
+  {
+   "id": "com.huan.edu.lexue.frontend",
+   "platform": "any",
+   "action": "ask",
+   "title": "education preload",
+   "models": 1
   },
   {
    "id": "com.huawei.appmarket",
@@ -5401,6 +5646,13 @@
    "models": 1
   },
   {
+   "id": "com.iflytek.mictest",
+   "platform": "any",
+   "action": "ask",
+   "title": "microphone test leftover",
+   "models": 1
+  },
+  {
    "id": "com.iflytek.xiri",
    "platform": "any",
    "action": "ask",
@@ -5489,7 +5741,7 @@
    "platform": "any",
    "action": "ask",
    "title": "intelligent speech engine",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.internet.tvbrowser",
@@ -5517,7 +5769,7 @@
    "platform": "any",
    "action": "ask",
    "title": "iQIYI",
-   "models": 6
+   "models": 7
   },
   {
    "id": "com.itv.youviewandroidlauncher",
@@ -5551,22 +5803,22 @@
    "id": "com.jamdeo.calendar",
    "platform": "any",
    "action": "ask",
-   "title": "calendar",
-   "models": 7
+   "title": "vendor calendar, not the AOSP one",
+   "models": 8
   },
   {
    "id": "com.jamdeo.screensaver",
    "platform": "any",
    "action": "disable",
    "title": "vendor ad screensaver",
-   "models": 5
+   "models": 6
   },
   {
    "id": "com.jamdeo.tv.fte",
    "platform": "any",
    "action": "ask",
-   "title": "first-run wizard (already past)",
-   "models": 7
+   "title": "first-run wizard, already completed",
+   "models": 8
   },
   {
    "id": "com.jamdeo.tv.jurestartapp",
@@ -5761,8 +6013,8 @@
    "id": "com.ju.miguvideoTV.cmcc",
    "platform": "any",
    "action": "ask",
-   "title": "Migu Video, carrier preload",
-   "models": 2
+   "title": "Migu Video (咪咕视频) preload",
+   "models": 3
   },
   {
    "id": "com.july.ndtv",
@@ -5775,15 +6027,15 @@
    "id": "com.keylab.speech.core.vidaa",
    "platform": "any",
    "action": "ask",
-   "title": "speech core service",
-   "models": 1
+   "title": "speech core",
+   "models": 3
   },
   {
    "id": "com.keylab.speech.view.vidaa",
    "platform": "any",
    "action": "ask",
-   "title": "speech assistant UI and second-screen launcher",
-   "models": 2
+   "title": "voice UI shell + secondscreen Home",
+   "models": 4
   },
   {
    "id": "com.kgzn.castscreen",
@@ -5891,6 +6143,20 @@
    "models": 2
   },
   {
+   "id": "com.kugou.tv",
+   "platform": "any",
+   "action": "ask",
+   "title": "Kugou music preload",
+   "models": 1
+  },
+  {
+   "id": "com.likhtar.home",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.likhtar.home",
+   "models": 1
+  },
+  {
    "id": "com.limelight",
    "platform": "any",
    "action": "ask",
@@ -5909,6 +6175,13 @@
    "platform": "any",
    "action": "disable",
    "title": "LiTV interstitial ad SDK (LiAdSDK)",
+   "models": 1
+  },
+  {
+   "id": "com.live.evo",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.live.evo",
    "models": 1
   },
   {
@@ -6000,21 +6273,21 @@
    "platform": "any",
    "action": "ask",
    "title": "partner rows for the stock launcher",
-   "models": 23
+   "models": 25
   },
   {
    "id": "com.mediatek.androidbox",
    "platform": "any",
    "action": "ask",
    "title": "WFDSinkTest, Wi-Fi Display test app",
-   "models": 11
+   "models": 12
   },
   {
    "id": "com.mediatek.backgrounddetection",
    "platform": "any",
    "action": "ask",
    "title": "com.mediatek.backgrounddetection",
-   "models": 4
+   "models": 1
   },
   {
    "id": "com.mediatek.bootvideo",
@@ -6105,7 +6378,7 @@
    "platform": "any",
    "action": "ask",
    "title": "spare webview",
-   "models": 5
+   "models": 6
   },
   {
    "id": "com.mediatek.testpq",
@@ -6465,6 +6738,13 @@
    "models": 2
   },
   {
+   "id": "com.mphotool.apiservice",
+   "platform": "any",
+   "action": "ask",
+   "title": "the service behind it, phones home and holds LAN ports open",
+   "models": 1
+  },
+  {
    "id": "com.mphotool.dlna",
    "platform": "any",
    "action": "ask",
@@ -6483,14 +6763,14 @@
    "platform": "any",
    "action": "ask",
    "title": "ucast casting",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.ms.weshare",
    "platform": "any",
    "action": "ask",
    "title": "weshare casting",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.mstar.android.media.tests",
@@ -6504,7 +6784,7 @@
    "platform": "any",
    "action": "ask",
    "title": "disclaimer screen used only by first-run setup",
-   "models": 49
+   "models": 57
   },
   {
    "id": "com.mstar.netflixobserver",
@@ -6517,15 +6797,15 @@
    "id": "com.mtc.emanual",
    "platform": "any",
    "action": "ask",
-   "title": "on-screen manual",
-   "models": 1
+   "title": "on-screen manual (the FAV key opens it on the Sharp set)",
+   "models": 2
   },
   {
    "id": "com.mtc.emanual.overlay.ok",
    "platform": "any",
    "action": "ask",
    "title": "com.mtc.emanual.overlay.ok",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.mubi",
@@ -6777,28 +7057,28 @@
    "platform": "any",
    "action": "ask",
    "title": "accessory bundle offers",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.nvidia.factorysyschecker",
    "platform": "any",
    "action": "ask",
    "title": "factory test",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.nvidia.feedback",
    "platform": "any",
    "action": "disable",
    "title": "crash reports and the \"send feedback\" form",
-   "models": 3
+   "models": 4
   },
   {
    "id": "com.nvidia.inputviewer",
    "platform": "any",
    "action": "ask",
    "title": "input test viewer",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.nvidia.nvgamecast",
@@ -6819,7 +7099,7 @@
    "platform": "any",
    "action": "ask",
    "title": "beta programme",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.nvidia.shield.nas",
@@ -6833,7 +7113,7 @@
    "platform": "any",
    "action": "ask",
    "title": "product registration",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.nvidia.shield.smbauth",
@@ -6854,21 +7134,21 @@
    "platform": "any",
    "action": "disable",
    "title": "first-run promo",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.nvidia.shieldbeta",
    "platform": "any",
    "action": "ask",
    "title": "beta programme",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.nvidia.stats",
    "platform": "any",
    "action": "disable",
    "title": "anonymous usage statistics",
-   "models": 3
+   "models": 4
   },
   {
    "id": "com.nvidia.tegraprofiler.security",
@@ -6881,8 +7161,8 @@
    "id": "com.nvidia.tegrazone3",
    "platform": "any",
    "action": "ask",
-   "title": "\"NVIDIA Games\" app and row; GeForce NOW is a separate app",
-   "models": 3
+   "title": "\"NVIDIA Games\" app and row",
+   "models": 4
   },
   {
    "id": "com.oceanwing.m1testsample",
@@ -6904,6 +7184,13 @@
    "action": "ask",
    "title": "xCPE remote-management agent (boot receiver only)",
    "models": 5
+  },
+  {
+   "id": "com.omni.simplesetup",
+   "platform": "any",
+   "action": "ask",
+   "title": "setup wizard",
+   "models": 1
   },
   {
    "id": "com.onehundredpics.onehundredpicsquiz",
@@ -7057,14 +7344,14 @@
    "platform": "any",
    "action": "ask",
    "title": "DTSPlayFiSoftAP, Play-Fi's soft access point helper; stayed disabled",
-   "models": 8
+   "models": 9
   },
   {
    "id": "com.phorus.playfi.tv",
    "platform": "any",
    "action": "ask",
    "title": "\"Play-Fi\" multi-room audio app",
-   "models": 3
+   "models": 4
   },
   {
    "id": "com.pokemontv",
@@ -7151,6 +7438,13 @@
    "models": 4
   },
   {
+   "id": "com.qq.cleaning",
+   "platform": "any",
+   "action": "ask",
+   "title": "cleaner",
+   "models": 1
+  },
+  {
    "id": "com.qterics.da.product",
    "platform": "any",
    "action": "ask",
@@ -7165,10 +7459,31 @@
    "models": 1
   },
   {
+   "id": "com.realtek.connecteddevices",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.realtek.connecteddevices",
+   "models": 1
+  },
+  {
+   "id": "com.realtek.connecteddevices.overlay",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.realtek.connecteddevices.overlay",
+   "models": 1
+  },
+  {
    "id": "com.realtek.dtmb",
    "platform": "any",
    "action": "ask",
    "title": "com.realtek.dtmb",
+   "models": 1
+  },
+  {
+   "id": "com.realtek.energymode",
+   "platform": "any",
+   "action": "ask",
+   "title": "disabled on this set with no issue seen",
    "models": 1
   },
   {
@@ -7183,21 +7498,28 @@
    "platform": "any",
    "action": "ask",
    "title": "Karaoke",
-   "models": 4
+   "models": 5
   },
   {
    "id": "com.realtek.karaoke.userguide",
    "platform": "any",
    "action": "ask",
    "title": "karaoke how-to screen",
-   "models": 5
+   "models": 6
   },
   {
    "id": "com.realtek.leanbacklauncher.partnercustomizer",
    "platform": "any",
    "action": "ask",
    "title": "partner config that injects apps and rows into the home screen",
-   "models": 15
+   "models": 17
+  },
+  {
+   "id": "com.realtek.media.player",
+   "platform": "any",
+   "action": "ask",
+   "title": "Realtek's media player",
+   "models": 1
   },
   {
    "id": "com.realtek.miracast",
@@ -7218,7 +7540,7 @@
    "platform": "any",
    "action": "disable",
    "title": "store demo",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.realtek.slices",
@@ -7305,6 +7627,55 @@
    "models": 1
   },
   {
+   "id": "com.rp.calculator",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.rp.calculator",
+   "models": 1
+  },
+  {
+   "id": "com.rp.calendar",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.rp.calendar",
+   "models": 1
+  },
+  {
+   "id": "com.rp.instroduce",
+   "platform": "any",
+   "action": "ask",
+   "title": "vendor intro slides, run once and never again",
+   "models": 1
+  },
+  {
+   "id": "com.rp.launcher",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.rp.launcher",
+   "models": 1
+  },
+  {
+   "id": "com.rp.memoryclean",
+   "platform": "any",
+   "action": "ask",
+   "title": "\"memory cleaner\": kills apps in the background",
+   "models": 1
+  },
+  {
+   "id": "com.rp.uhd",
+   "platform": "any",
+   "action": "disable",
+   "title": "4K demo app; its service crash-loops (see the header)",
+   "models": 1
+  },
+  {
+   "id": "com.rp.writenumbertool",
+   "platform": "any",
+   "action": "ask",
+   "title": "factory serial-number writer, no use outside the line",
+   "models": 1
+  },
+  {
    "id": "com.rtk.android.miracast",
    "platform": "any",
    "action": "ask",
@@ -7323,7 +7694,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Media Player; also the USB media player, re-enable for USB drives",
-   "models": 5
+   "models": 6
   },
   {
    "id": "com.rtk.partnerinterface",
@@ -7536,32 +7907,39 @@
    "models": 1
   },
   {
-   "id": "com.skyworth.performance.monitors",
+   "id": "com.skyworth.microphone",
    "platform": "any",
    "action": "ask",
-   "title": "com.skyworth.performance.monitors",
+   "title": "Karaoke / external microphone companion; com.loostone.tuning keeps system audio",
    "models": 1
+  },
+  {
+   "id": "com.skyworth.performance.monitors",
+   "platform": "any",
+   "action": "disable",
+   "title": "Background performance/telemetry monitor",
+   "models": 2
   },
   {
    "id": "com.skyworth.skymarket",
    "platform": "any",
    "action": "disable",
    "title": "shop demo display",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.skyworth.smarthome_tv",
    "platform": "any",
    "action": "ask",
-   "title": "Smart home dashboard",
-   "models": 1
+   "title": "smart-home hub",
+   "models": 2
   },
   {
    "id": "com.skyworth.testtime",
    "platform": "any",
    "action": "ask",
-   "title": "com.skyworth.testtime",
-   "models": 1
+   "title": "Factory test timer",
+   "models": 2
   },
   {
    "id": "com.skyworthdigital.miracast",
@@ -7627,6 +8005,13 @@
    "models": 1
   },
   {
+   "id": "com.skyworthdigital.stb.dataprovider",
+   "platform": "any",
+   "action": "disable",
+   "title": "Diagnostics data provider",
+   "models": 1
+  },
+  {
    "id": "com.sling",
    "platform": "any",
    "action": "ask",
@@ -7652,7 +8037,7 @@
    "platform": "any",
    "action": "ask",
    "title": "\"after-sale\" service: boot + network receivers, can install APKs",
-   "models": 15
+   "models": 17
   },
   {
    "id": "com.smartdevice.common.demonow",
@@ -7666,7 +8051,7 @@
    "platform": "any",
    "action": "ask",
    "title": "TV Guard / cleaner",
-   "models": 12
+   "models": 13
   },
   {
    "id": "com.smartdevice.dailyshortcut",
@@ -7715,28 +8100,28 @@
    "platform": "any",
    "action": "ask",
    "title": "partner config that injects rows into the home screen",
-   "models": 23
+   "models": 25
   },
   {
    "id": "com.smartdevice.myapp",
    "platform": "any",
    "action": "ask",
    "title": "Daily Key / app manager",
-   "models": 10
+   "models": 11
   },
   {
    "id": "com.smartdevice.recommendation",
    "platform": "any",
    "action": "disable",
    "title": "Coocaa recommendation rows; bundles Sensors Data analytics",
-   "models": 17
+   "models": 18
   },
   {
    "id": "com.smartdevice.recordactivation",
    "platform": "any",
    "action": "ask",
    "title": "records first activation",
-   "models": 9
+   "models": 11
   },
   {
    "id": "com.smartdevice.setupwraith",
@@ -7805,8 +8190,8 @@
    "id": "com.softwinner.agingdragonbox",
    "platform": "any",
    "action": "ask",
-   "title": "factory burn-in agent",
-   "models": 3
+   "title": "VSDragonAging, the factory burn-in runner",
+   "models": 4
   },
   {
    "id": "com.softwinner.awlivetv",
@@ -8821,7 +9206,7 @@
    "platform": "any",
    "action": "ask",
    "title": "voice chat room",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.spocky.projengmenu",
@@ -8905,7 +9290,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Pico text-to-speech",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.swm.live",
@@ -8975,77 +9360,77 @@
    "platform": "any",
    "action": "ask",
    "title": "unused, Google WebView is the active provider",
-   "models": 19
+   "models": 20
   },
   {
    "id": "com.tcl.appmarket2",
    "platform": "any",
    "action": "ask",
    "title": "TCL app store (Play Store stays)",
-   "models": 14
+   "models": 16
   },
   {
    "id": "com.tcl.appreciate.art",
    "platform": "any",
    "action": "disable",
    "title": "art-wallpaper / screensaver promo content",
-   "models": 5
+   "models": 7
   },
   {
    "id": "com.tcl.appstatecontroller",
    "platform": "any",
    "action": "ask",
    "title": "boot/network/package-change receivers; nothing broke without it",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.tcl.assistant",
    "platform": "any",
    "action": "ask",
    "title": "TCL voice service",
-   "models": 28
+   "models": 29
   },
   {
    "id": "com.tcl.atomic.servicecenter",
    "platform": "any",
    "action": "disable",
    "title": "home-screen recommendation cards",
-   "models": 3
+   "models": 4
   },
   {
    "id": "com.tcl.audioplayer",
    "platform": "any",
    "action": "ask",
    "title": "stock audio player",
-   "models": 10
+   "models": 11
   },
   {
    "id": "com.tcl.bi",
    "platform": "any",
    "action": "disable",
    "title": "TCL BI analytics",
-   "models": 42
+   "models": 45
   },
   {
    "id": "com.tcl.bootadservice",
    "platform": "any",
    "action": "disable",
    "title": "full-screen ad before Home",
-   "models": 7
+   "models": 9
   },
   {
    "id": "com.tcl.browser",
    "platform": "any",
    "action": "ask",
    "title": "second web browser",
-   "models": 30
+   "models": 31
   },
   {
    "id": "com.tcl.c2dm.client",
    "platform": "any",
    "action": "ask",
    "title": "TCL push, long-lived connection",
-   "models": 5
+   "models": 7
   },
   {
    "id": "com.tcl.channelplus",
@@ -9080,14 +9465,14 @@
    "platform": "any",
    "action": "ask",
    "title": "phone-to-TV data migration",
-   "models": 20
+   "models": 22
   },
   {
    "id": "com.tcl.cyberui",
    "platform": "any",
    "action": "ask",
    "title": "TCL's own launcher/content service, unused",
-   "models": 8
+   "models": 9
   },
   {
    "id": "com.tcl.dashboard",
@@ -9108,7 +9493,7 @@
    "platform": "any",
    "action": "disable",
    "title": "retail demo stickers",
-   "models": 80
+   "models": 82
   },
   {
    "id": "com.tcl.eva",
@@ -9143,14 +9528,14 @@
    "platform": "any",
    "action": "ask",
    "title": "kids / education content",
-   "models": 6
+   "models": 8
   },
   {
    "id": "com.tcl.ffkaraoke",
    "platform": "any",
    "action": "ask",
    "title": "karaoke",
-   "models": 5
+   "models": 7
   },
   {
    "id": "com.tcl.gallery",
@@ -9171,7 +9556,7 @@
    "platform": "any",
    "action": "ask",
    "title": "game center",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.tcl.guard",
@@ -9199,7 +9584,7 @@
    "platform": "any",
    "action": "ask",
    "title": "stock image player",
-   "models": 10
+   "models": 11
   },
   {
    "id": "com.tcl.initsetup",
@@ -9227,14 +9612,14 @@
    "platform": "any",
    "action": "disable",
    "title": "log capture and upload",
-   "models": 38
+   "models": 39
   },
   {
    "id": "com.tcl.m",
    "platform": "any",
    "action": "ask",
    "title": "MenuHelp",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.tcl.magiconnectfree",
@@ -9248,7 +9633,7 @@
    "platform": "any",
    "action": "disable",
    "title": "TCL push messages and promos",
-   "models": 65
+   "models": 67
   },
   {
    "id": "com.tcl.micmanager",
@@ -9290,7 +9675,7 @@
    "platform": "any",
    "action": "ask",
    "title": "TCL tweaks to Google TV home rows",
-   "models": 56
+   "models": 57
   },
   {
    "id": "com.tcl.partnercustomizer.resource",
@@ -9304,14 +9689,14 @@
    "platform": "any",
    "action": "disable",
    "title": "\"tips\" promo app",
-   "models": 5
+   "models": 6
   },
   {
    "id": "com.tcl.profilemanager",
    "platform": "any",
    "action": "disable",
    "title": "audience / profile reporting",
-   "models": 3
+   "models": 4
   },
   {
    "id": "com.tcl.pvr.pvrplayer",
@@ -9324,22 +9709,22 @@
    "id": "com.tcl.qiyiguo",
    "platform": "any",
    "action": "ask",
-   "title": "iQIYI content entry",
-   "models": 1
+   "title": "iQiyi-linked preload",
+   "models": 2
   },
   {
    "id": "com.tcl.recognize.service",
    "platform": "any",
    "action": "ask",
-   "title": "screen recognition; silent-install channel",
-   "models": 3
+   "title": "screen recognition; also receives PackageInstall.renew and",
+   "models": 5
   },
   {
    "id": "com.tcl.repairguide",
    "platform": "any",
    "action": "ask",
    "title": "repair-guide app",
-   "models": 29
+   "models": 30
   },
   {
    "id": "com.tcl.samba",
@@ -9353,7 +9738,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Alexa",
-   "models": 42
+   "models": 43
   },
   {
    "id": "com.tcl.smartlink.core",
@@ -9387,8 +9772,8 @@
    "id": "com.tcl.tclmusic",
    "platform": "any",
    "action": "ask",
-   "title": "music",
-   "models": 1
+   "title": "TCL music",
+   "models": 2
   },
   {
    "id": "com.tcl.tliveplay",
@@ -9402,7 +9787,7 @@
    "platform": "any",
    "action": "ask",
    "title": "TV shopping mall",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.tcl.ttvs",
@@ -9444,7 +9829,7 @@
    "platform": "any",
    "action": "disable",
    "title": "diagnostics uploader",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.tcl.tvsmartalbum",
@@ -9458,35 +9843,35 @@
    "platform": "any",
    "action": "ask",
    "title": "TCL \"TV Guard\" cleaner",
-   "models": 16
+   "models": 18
   },
   {
    "id": "com.tcl.ui_mediaCenter",
    "platform": "any",
    "action": "ask",
    "title": "USB media player",
-   "models": 39
+   "models": 40
   },
   {
    "id": "com.tcl.usagestats",
    "platform": "any",
    "action": "disable",
    "title": "usage statistics",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.tcl.useragreement",
    "platform": "any",
    "action": "ask",
    "title": "end-user agreement screens",
-   "models": 32
+   "models": 33
   },
   {
    "id": "com.tcl.usercenter",
    "platform": "any",
    "action": "disable",
    "title": "TCL account sign-in nags",
-   "models": 57
+   "models": 59
   },
   {
    "id": "com.tcl.versionUpdateApp",
@@ -9507,7 +9892,7 @@
    "platform": "any",
    "action": "ask",
    "title": "com.tcl.videoplayer",
-   "models": 8
+   "models": 9
   },
   {
    "id": "com.tcl.vod",
@@ -9528,7 +9913,7 @@
    "platform": "any",
    "action": "disable",
    "title": "TCL movie/show recommendation browser",
-   "models": 61
+   "models": 62
   },
   {
    "id": "com.tcl.waterfall.resource",
@@ -9541,22 +9926,22 @@
    "id": "com.tcl.weixin",
    "platform": "any",
    "action": "ask",
-   "title": "WeChat on TV",
-   "models": 3
+   "title": "TV WeChat",
+   "models": 4
   },
   {
    "id": "com.tcl.wholenetsearch",
    "platform": "any",
    "action": "disable",
    "title": "whole-net search with VOD promotions",
-   "models": 5
+   "models": 6
   },
   {
    "id": "com.tcl.xian.StartandroidService",
    "platform": "any",
    "action": "disable",
    "title": "background reporting service",
-   "models": 8
+   "models": 10
   },
   {
    "id": "com.teamsmart.videomanager.tv",
@@ -9661,7 +10046,7 @@
    "platform": "any",
    "action": "disable",
    "title": "Coocaa ad SDK: boot/shutdown/screensaver/landing ads",
-   "models": 8
+   "models": 10
   },
   {
    "id": "com.tianci.appstore",
@@ -9673,23 +10058,23 @@
   {
    "id": "com.tianci.autoinstaller",
    "platform": "any",
-   "action": "ask",
-   "title": "silent auto-install service (remote app pushing)",
-   "models": 4
+   "action": "disable",
+   "title": "silently installs promoted apps",
+   "models": 5
   },
   {
    "id": "com.tianci.de",
    "platform": "any",
    "action": "ask",
    "title": "Tianci Data Engine daemons listening for package changes",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.tianci.family.photograph",
    "platform": "any",
    "action": "ask",
    "title": "Family photo album",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.tianci.ipc",
@@ -9710,7 +10095,7 @@
    "platform": "any",
    "action": "disable",
    "title": "push channel (can remotely launch apps / ads)",
-   "models": 4
+   "models": 5
   },
   {
    "id": "com.tianci.user",
@@ -9738,6 +10123,13 @@
    "platform": "any",
    "action": "ask",
    "title": "\"Replica\" iPhone screen mirroring",
+   "models": 1
+  },
+  {
+   "id": "com.tongji.cesu",
+   "platform": "any",
+   "action": "disable",
+   "title": "statistics agent",
    "models": 1
   },
   {
@@ -9780,7 +10172,7 @@
    "platform": "any",
    "action": "ask",
    "title": "\"NFT Collection\" art gallery app",
-   "models": 4
+   "models": 5
   },
   {
    "id": "com.tpv.screenshotshare",
@@ -9832,6 +10224,13 @@
    "models": 5
   },
   {
+   "id": "com.uei.quicksetsetup",
+   "platform": "any",
+   "action": "ask",
+   "title": "UEI remote setup wizard (com.uei.quicksetsdk kept for pairing)",
+   "models": 1
+  },
+  {
    "id": "com.univision.android",
    "platform": "any",
    "action": "ask",
@@ -9867,11 +10266,25 @@
    "models": 1
   },
   {
+   "id": "com.vcinema.client.tv",
+   "platform": "any",
+   "action": "ask",
+   "title": "cinema preload",
+   "models": 1
+  },
+  {
    "id": "com.vectorunit.purple.googleplay",
    "platform": "any",
    "action": "ask",
    "title": "com.vectorunit.purple.googleplay",
    "models": 2
+  },
+  {
+   "id": "com.verizon.qlv.launcher",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.verizon.qlv.launcher",
+   "models": 1
   },
   {
    "id": "com.verizon.tv.ams",
@@ -9941,7 +10354,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Vewd app-store/HbbTV core service",
-   "models": 13
+   "models": 14
   },
   {
    "id": "com.vgtrk.smotrim",
@@ -9972,6 +10385,13 @@
    "models": 4
   },
   {
+   "id": "com.videostrong.factorytest",
+   "platform": "any",
+   "action": "ask",
+   "title": "BoxFactoryTest_Prebuilt; never opened, see PROMPT.md",
+   "models": 1
+  },
+  {
    "id": "com.vimeo.android.videoapp",
    "platform": "any",
    "action": "ask",
@@ -9997,6 +10417,13 @@
    "platform": "any",
    "action": "ask",
    "title": "Vodafone Play",
+   "models": 1
+  },
+  {
+   "id": "com.vs.customdream",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.vs.customdream",
    "models": 1
   },
   {
@@ -10053,6 +10480,13 @@
    "platform": "any",
    "action": "ask",
    "title": "com.vt.ambiencephoto",
+   "models": 1
+  },
+  {
+   "id": "com.vt.eula",
+   "platform": "any",
+   "action": "ask",
+   "title": "EULA screen",
    "models": 1
   },
   {
@@ -10150,8 +10584,8 @@
    "id": "com.vt.tv.mediacenter",
    "platform": "any",
    "action": "ask",
-   "title": "Media Center: USB and DLNA file player",
-   "models": 2
+   "title": "USB media centre",
+   "models": 3
   },
   {
    "id": "com.vt.tv.mobiledeviceconnectiontips",
@@ -10199,8 +10633,8 @@
    "id": "com.waxrain.airplaydmr",
    "platform": "any",
    "action": "ask",
-   "title": "third-party AirPlay receiver",
-   "models": 1
+   "title": "AirPin PRO: AirPlay/DLNA sink, starts at boot, holds INSTALL_PACKAGES",
+   "models": 2
   },
   {
    "id": "com.waxrain.airplaydmr_OW",
@@ -10221,7 +10655,14 @@
    "platform": "any",
    "action": "ask",
    "title": "Max",
-   "models": 9
+   "models": 10
+  },
+  {
+   "id": "com.whale.screensaver",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.whale.screensaver",
+   "models": 1
   },
   {
    "id": "com.whaletv.aivoice",
@@ -10896,6 +11337,13 @@
    "models": 1
   },
   {
+   "id": "com.yjlink.secretsettings",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.yjlink.secretsettings",
+   "models": 1
+  },
+  {
    "id": "com.yle.webtv",
    "platform": "any",
    "action": "ask",
@@ -10934,15 +11382,15 @@
    "id": "com.yunos.advert.service",
    "platform": "any",
    "action": "disable",
-   "title": "com.yunos.advert.service",
-   "models": 1
+   "title": "AdvertService + FakeNotification: system ads",
+   "models": 2
   },
   {
    "id": "com.yunos.music",
    "platform": "any",
    "action": "ask",
-   "title": "com.yunos.music",
-   "models": 1
+   "title": "AliOS music app (RECORD_AUDIO)",
+   "models": 2
   },
   {
    "id": "com.yunos.osupdate",
@@ -10983,8 +11431,8 @@
    "id": "com.yunos.tv.edu",
    "platform": "any",
    "action": "ask",
-   "title": "com.yunos.tv.edu",
-   "models": 1
+   "title": "AliOS education content app",
+   "models": 2
   },
   {
    "id": "com.yunos.tv.offline_downloader",
@@ -11306,7 +11754,7 @@
    "platform": "any",
    "action": "disable",
    "title": "retail demo mode",
-   "models": 81
+   "models": 88
   },
   {
    "id": "fusion.android.tv.demo2",
@@ -11439,6 +11887,13 @@
    "platform": "any",
    "action": "ask",
    "title": "it.telecomitalia.timmusic_tv",
+   "models": 1
+  },
+  {
+   "id": "jd.video.basecomponent",
+   "platform": "any",
+   "action": "ask",
+   "title": "JD video",
    "models": 1
   },
   {
@@ -11747,7 +12202,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Alexa bridge",
-   "models": 10
+   "models": 11
   },
   {
    "id": "org.droidtv.android.fitness",
@@ -11761,7 +12216,7 @@
    "platform": "any",
    "action": "ask",
    "title": "HD+ German satellite operator app; keep it if you subscribe",
-   "models": 5
+   "models": 6
   },
   {
    "id": "org.droidtv.calmancalibrator",
@@ -11782,7 +12237,7 @@
    "platform": "any",
    "action": "disable",
    "title": "\"DAC\" analytics uploader",
-   "models": 19
+   "models": 20
   },
   {
    "id": "org.droidtv.consentcmpapp",
@@ -11796,28 +12251,28 @@
    "platform": "any",
    "action": "ask",
    "title": "\"UcService\"",
-   "models": 3
+   "models": 4
   },
   {
    "id": "org.droidtv.control4adapterservice",
    "platform": "any",
    "action": "ask",
    "title": "\"UcAdaptor\"",
-   "models": 3
+   "models": 4
   },
   {
    "id": "org.droidtv.control4app",
    "platform": "any",
    "action": "ask",
    "title": "Control4 smart-home integration (four packages)",
-   "models": 3
+   "models": 4
   },
   {
    "id": "org.droidtv.control4sddp",
    "platform": "any",
    "action": "ask",
    "title": "\"SddpService\", Control4 discovery",
-   "models": 3
+   "models": 4
   },
   {
    "id": "org.droidtv.customautologservice",
@@ -11830,8 +12285,8 @@
    "id": "org.droidtv.demome",
    "platform": "any",
    "action": "disable",
-   "title": "retail demo mode (needs TVINPUT_ALLOW=1)",
-   "models": 13
+   "title": "retail demo mode",
+   "models": 14
   },
   {
    "id": "org.droidtv.dlna",
@@ -12289,6 +12744,13 @@
    "models": 6
   },
   {
+   "id": "org.xwalk.core",
+   "platform": "any",
+   "action": "ask",
+   "title": "Crosswalk runtime",
+   "models": 1
+  },
+  {
    "id": "paskov.biz.happyfruits",
    "platform": "any",
    "action": "ask",
@@ -12587,14 +13049,14 @@
    "platform": "any",
    "action": "disable",
    "title": "automatic content recognition",
-   "models": 34
+   "models": 36
   },
   {
    "id": "tv.anoki.acr.controller",
    "platform": "any",
    "action": "disable",
    "title": "Anoki automatic content recognition",
-   "models": 18
+   "models": 19
   },
   {
    "id": "tv.arte.plus7",
@@ -12602,6 +13064,27 @@
    "action": "ask",
    "title": "tv.arte.plus7",
    "models": 2
+  },
+  {
+   "id": "tv.formuler.helpcenter",
+   "platform": "any",
+   "action": "ask",
+   "title": "tv.formuler.helpcenter",
+   "models": 1
+  },
+  {
+   "id": "tv.formuler.service.networkstorage.real",
+   "platform": "any",
+   "action": "ask",
+   "title": "tv.formuler.service.networkstorage.real",
+   "models": 1
+  },
+  {
+   "id": "tv.formuler.siptv.leanbacklauncher.real",
+   "platform": "any",
+   "action": "ask",
+   "title": "tv.formuler.siptv.leanbacklauncher.real",
+   "models": 1
   },
   {
    "id": "tv.fourgtv.video",
@@ -12699,7 +13182,7 @@
    "platform": "any",
    "action": "disable",
    "title": "Samba TV fingerprints what's on screen",
-   "models": 38
+   "models": 39
   },
   {
    "id": "tv.samba.ssm.ui",
@@ -12860,6 +13343,13 @@
    "platform": "any",
    "action": "ask",
    "title": "Chaupal",
+   "models": 1
+  },
+  {
+   "id": "yo.app",
+   "platform": "any",
+   "action": "ask",
+   "title": "yo.app",
    "models": 1
   },
   {

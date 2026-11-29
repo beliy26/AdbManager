@@ -49,7 +49,7 @@ The interface is available in English and Russian.
 - Check boxes and bulk actions; **selection presets** with export and import; save APKs to the PC; copy the app list as a prompt for an LLM.
 
 **Ad and telemetry removal**
-- **Advice column** — “Can be disabled”, “Optional”, “Keep”, “Protected”. Sources: the [ChistyTV](https://github.com/by-sonic/chistytv) database, [CleanYourTV](https://github.com/Gathin23/cleanyourtv) lists for 490+ TV models (1,800+ packages), and our own list of phone bloatware.
+- **Advice column** — “Can be disabled”, “Optional”, “Keep”, “Protected”. Sources: the [ChistyTV](https://github.com/by-sonic/chistytv) database, [CleanYourTV](https://github.com/Gathin23/cleanyourtv) lists for 520+ TV models (1,900+ packages), and our own list of phone bloatware.
 - **Protection**: critical system packages, the only home screen and TV inputs (HDMI/AV/tuner) can't be frozen or removed. **Expert mode** lifts the protection after a warning.
 - **Privacy audit** — the system voice assistant, apps that used the microphone, known ACR and telemetry.
 - **Private DNS** — AdGuard, AdGuard Family or a custom server; if DNS-over-TLS is blocked by the provider, the previous DNS is restored automatically. The check asks for a fresh name (not from the device cache) and, on Android 10+, Android's own network validation.
@@ -60,7 +60,8 @@ The interface is available in English and Russian.
 - “Check after a firmware update” finds what the update brought back.
 
 **For TVs**
-- **TV launcher** — install [Projectivy Launcher](https://github.com/spocky/miproja1) or [LTvLauncher](https://github.com/leanbitlab-org/LtvLauncher) from GitHub and make it the home screen.
+- **TV launcher** — install [Projectivy Launcher](https://github.com/spocky/miproja1), [LTvLauncher](https://github.com/leanbitlab-org/LtvLauncher), or [CleanYourTV Launcher 3.6](https://github.com/by-sonic/chistytv/releases/tag/android-v1.0.10) (Android TV 8 or later, with SHA-256 verification) and make it the home screen. Undo can return the Home button to the stock launcher even when the change is missing from the local journal.
+- **TV keyboard** — use “Install keyboard…” to download [LeanKey](https://github.com/yuliskov/LeanKeyboard/releases) from GitHub or select a standalone Gboard APK. The install dialog lets you make it the default keyboard. Undo can restore the previous keyboard.
 - Device screenshot to PNG.
 - **Device status** (“… → Device status…”): model, Android version and security patch, chipset and screen; CPU load, core frequencies and the busiest processes; RAM, free space, battery and temperatures. Can refresh automatically every 3 seconds.
 

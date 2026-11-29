@@ -708,6 +708,7 @@ public sealed partial class MainWindow : Window
         var device = SelectedDevice;
         var phone = device?.Type is DeviceType.Phone or DeviceType.Tablet;
         InstallLauncherButton.IsEnabled = device?.IsOnline == true && !phone;
+        InstallKeyboardButton.IsEnabled = InstallLauncherButton.IsEnabled;
         ToolTipService.SetToolTip(InstallLauncherButton, phone
             ? Res.Get("LauncherTvOnlyToolTip")
             : Res.Get("DownloadFromGitHubAnd"));
@@ -2146,6 +2147,14 @@ public sealed partial class MainWindow : Window
             {
                 restorable.AddRange(await GetTvJournalEntriesAsync(device, restorable));
                 restorable.AddRange(await GetStockHomeEntriesAsync(device, restorable));
+                if (!restorable.Any(e => e.Action == "home"))
+                {
+                    var (current, _) = await _adb.GetHomeActivitiesAsync(device.Serial);
+                    var launcher = TvLauncher.All.FirstOrDefault(l => l.Package == current?.Split('/')[0]);
+                    if (launcher is not null)
+                        restorable.Add(new JournalEntry(DateTime.MinValue, "stockdefault", ChangeJournal.HomeKey,
+                            Res.Get("HomeScreen"), false, launcher.Package));
+                }
             }
         }
         catch (Exception ex)
@@ -2193,8 +2202,10 @@ public sealed partial class MainWindow : Window
             "dns" => Res.Format("UndoDnsFormat", DescribeDns(e.OldValue), e.Time),
             "home" => Res.Format("UndoHomeFormat", e.OldValue?.Split('/')[0] ?? Res.Get("PreviousHome"), e.Time),
             "install" => Res.Format("UndoInstallFormat", e.Label, e.Package, e.Time),
+            "keyboard" => Res.Format("UndoKeyboardFormat", e.OldValue?.Split('/')[0] ?? "", e.Time),
             "tvjournal" => Res.Format("UndoTvJournalFormat", e.Label, e.Package),
             "stockhome" => Res.Format("UndoStockHomeFormat", e.Label, e.Package),
+            "stockdefault" => Res.Get("UndoStockDefaultHome"),
             _ => e.Package,
         };
 
@@ -2229,8 +2240,9 @@ public sealed partial class MainWindow : Window
                 return await _adb.SetFrozenAsync(device.Serial, package, frozen: false);
             }
 
-            // Сначала главный экран — потом можно удалять лаунчер, который им был.
-            foreach (var entry in chosen.OrderBy(c => c.Action == "home" ? 0 : 1))
+            // Сначала включаем пакеты, затем возвращаем Home и только потом удаляем установленные приложения.
+            var homeRestoreFailed = false;
+            foreach (var entry in chosen.OrderBy(c => c.Action is "home" or "stockdefault" or "keyboard" ? 1 : c.Action == "install" ? 2 : 0))
             {
                 ShowStatus(InfoBarSeverity.Informational, Res.Get("Undoing"), entry.Label ?? entry.Package);
                 if (IsEnable(entry) && !inFirmware.Contains(entry.Package))
@@ -2245,14 +2257,26 @@ public sealed partial class MainWindow : Window
                     "freeze" or "tvjournal" or "stockhome" => await EnableAsync(entry.Package),
                     "uninstall" => await _adb.InstallExistingAsync(device.Serial, entry.Package),
                     "dns" => await RestoreDnsAsync(device, entry.OldValue),
+                    "keyboard" => await _adb.SetKeyboardAsync(device.Serial, entry.OldValue),
                     "home" => string.IsNullOrEmpty(entry.OldValue)
-                        ? new AdbResult(1, "", Res.Get("PreviousHomeUnknown"))
+                        ? await RestorePreviousHomeAsync(device, props.Type == DeviceType.Tv)
                         : await _adb.SetHomeActivityAsync(device.Serial, entry.OldValue),
+                    "stockdefault" => await _adb.RestoreStockHomeAsync(device.Serial, entry.OldValue!, _advisor),
+                    "install" when TvLauncher.All.Any(l => l.Package == entry.Package) &&
+                        (homeRestoreFailed || (await _adb.GetHomeActivitiesAsync(device.Serial)).Current?.Split('/')[0] == entry.Package)
+                        => new AdbResult(1, "", Res.Get("HomeChangeNotApplied")),
+                    "install" when (entry.Package == TvLauncher.LeanKey.Package || entry.Package == ApkSignature.GboardPackage) &&
+                        (await _adb.GetCurrentKeyboardAsync(device.Serial))?.Split('/')[0] == entry.Package
+                        => new AdbResult(1, "", Res.Get("KeyboardStillActive")),
                     "install" => await _adb.UninstallAsync(device.Serial, new PackageInfo(entry.Package, false, ""), keepData: false),
                     _ => new AdbResult(1, "", Res.Get("UnknownAction")),
                 };
                 if (r.Success) done.Add(entry);
-                else errors.Add($"{entry.Package}: {LastLine(r.Text)}");
+                else
+                {
+                    if (entry.Action is "home" or "stockdefault") homeRestoreFailed = true;
+                    errors.Add($"{entry.Package}: {LastLine(r.Text)}");
+                }
             }
 
             // Ответ pm — не доказательство (ЧистыйТВ 0.2.2): смотрим, что на самом деле стало на устройстве.
@@ -2286,6 +2310,17 @@ public sealed partial class MainWindow : Window
         });
     }
 
+    private async Task<AdbResult> RestorePreviousHomeAsync(DeviceInfo device, bool isTv)
+    {
+        if (isTv)
+        {
+            var (current, _) = await _adb.GetHomeActivitiesAsync(device.Serial);
+            var launcher = TvLauncher.All.FirstOrDefault(l => l.Package == current?.Split('/')[0]);
+            if (launcher is not null) return await _adb.RestoreStockHomeAsync(device.Serial, launcher.Package, _advisor);
+        }
+        return new AdbResult(1, "", Res.Get("PreviousHomeUnknown"));
+    }
+
     /// <summary>
     /// Пакеты из журнала на самом ТВ (общего с ЧистымТВ), которые сейчас заморожены, а в локальном журнале
     /// их нет: заморожены с другого компьютера или приложением ЧистыйТВ.
@@ -2311,7 +2346,8 @@ public sealed partial class MainWindow : Window
     {
         var knownNames = known.Select(k => k.Package).ToHashSet();
         return (await _adb.GetRemovedStockHomesAsync(device.Serial))
-            .Where(h => !knownNames.Contains(h.Package))
+            .Where(h => !knownNames.Contains(h.Package) && !_advisor.IsCleanupPackage(h.Package) &&
+                !TvLauncher.All.Any(l => l.Package == h.Package))
             .Select(h => new JournalEntry(DateTime.MinValue, "stockhome", h.Package,
                 _allPackages.FirstOrDefault(x => x.Name == h.Package)?.DisplayName ?? h.Package, true,
                 h.Removed ? "removed" : "off"))
@@ -2474,9 +2510,11 @@ public sealed partial class MainWindow : Window
             var abis = await _adb.GetAbiListAsync(device.Serial);
             var installed = await _adb.GetInstalledNamesAsync(device.Serial);
             var (currentHome, _) = await _adb.GetHomeActivitiesAsync(device.Serial);
-            isTv = (await GetPropsAsync(device)).Type == DeviceType.Tv;
+            var props = await GetPropsAsync(device);
+            isTv = props.Type == DeviceType.Tv;
+            var launchers = TvLauncher.All.Where(l => l != TvLauncher.CleanYourTv || props.Sdk >= 26).ToList();
 
-            var releases = TvLauncher.All.Select(async l =>
+            var releases = launchers.Select(async l =>
             {
                 try { return (Release: await l.GetLatestAsync(abis), Error: (string?)null); }
                 catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or InvalidOperationException or System.Text.Json.JsonException)
@@ -2486,9 +2524,9 @@ public sealed partial class MainWindow : Window
             }).ToList();
             await Task.WhenAll(releases);
 
-            for (var i = 0; i < TvLauncher.All.Count; i++)
+            for (var i = 0; i < launchers.Count; i++)
             {
-                var l = TvLauncher.All[i];
+                var l = launchers[i];
                 var version = installed.Contains(l.Package) ? await _adb.GetVersionAsync(device.Serial, l.Package) ?? "?" : null;
                 states.Add(new LauncherState(l, releases[i].Result.Release, releases[i].Result.Error, version,
                     currentHome?.StartsWith(l.Package + "/", StringComparison.Ordinal) == true));
@@ -2635,6 +2673,9 @@ public sealed partial class MainWindow : Window
         ["tv.inscape.tvclient.inscapeacr"] = ("acr", Res.Get("PrivacyInscape")),
         ["com.skyworth.aisense"] = ("acr", Res.Get("PrivacySkyworth")),
         ["tv.alphonso.alphonso_eula"] = ("acr", Res.Get("PrivacyAlphonso")),
+        ["tv.samba.ssm"] = ("acr", Res.Get("PrivacySamba")),
+        ["tv.samba.ssm.ui"] = ("acr", Res.Get("PrivacySambaUi")),
+        ["com.tcl.ttvs"] = ("acr", Res.Get("PrivacyTclTtvs")),
         ["org.droidtv.candeebug"] = ("telemetry", Res.Get("PrivacyCandeebug")),
         ["org.droidtv.gel"] = ("telemetry", Res.Get("PrivacyGel")),
         ["org.droidtv.usagelogger"] = ("telemetry", Res.Get("PrivacyUsageLogger")),

@@ -249,6 +249,11 @@
                                         <FontIcon Glyph="&#xE80F;" />
                                     </AppBarButton.Icon>
                                 </AppBarButton>
+                                <AppBarButton x:Uid="InstallKeyboardButton" x:Name="InstallKeyboardButton" Click="InstallKeyboard_Click" IsEnabled="False">
+                                    <AppBarButton.Icon>
+                                        <FontIcon Glyph="&#xE765;" />
+                                    </AppBarButton.Icon>
+                                </AppBarButton>
                                 <AppBarButton x:Uid="PrivacyAuditButton" x:Name="PrivacyAuditButton" Click="PrivacyAudit_Click" IsEnabled="False">
                                     <AppBarButton.Icon>
                                         <FontIcon Glyph="&#xE720;" />

@@ -12,7 +12,7 @@ namespace AdbManager.Services;
 /// </summary>
 public sealed class AppMetadataService(AdbService adb)
 {
-    private const int CacheVersion = 2;
+    private const int CacheVersion = 3;
 
     private static readonly string CacheRoot = Path.Combine(AdbService.AppDataDir, "icons");
 

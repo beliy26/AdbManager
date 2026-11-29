@@ -509,7 +509,7 @@
     <value>Download and install</value>
   </data>
   <data name="DownloadFromGitHubAnd" xml:space="preserve">
-    <value>Download from GitHub and install an ad-free home screen for Android TV: Projectivy Launcher or LTvLauncher</value>
+    <value>Download from GitHub and install an ad-free home screen for Android TV: Projectivy Launcher, LTvLauncher, or CleanYourTV Launcher</value>
   </data>
   <data name="DownloadPlatformToolsMessage" xml:space="preserve">
     <value>Downloading platform-tools from dl.google.com…</value>
@@ -710,7 +710,7 @@
     <value>Installing…</value>
   </data>
   <data name="InstallLauncherButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
-    <value>Download from GitHub and install an ad-free home screen for Android TV: Projectivy Launcher or LTvLauncher</value>
+    <value>Download from GitHub and install an ad-free home screen for Android TV: Projectivy Launcher, LTvLauncher, or CleanYourTV Launcher</value>
   </data>
   <data name="InstallLauncherButton.Label" xml:space="preserve">
     <value>Install launcher…</value>
@@ -779,7 +779,7 @@
     <value>the launcher doesn't declare a home screen activity</value>
   </data>
   <data name="LauncherTvOnlyToolTip" xml:space="preserve">
-    <value>Projectivy and LTvLauncher are home screens for Android TV; they aren't installed on phones and tablets</value>
+    <value>Projectivy, LTvLauncher and CleanYourTV Launcher are home screens for Android TV; they aren't installed on phones and tablets</value>
   </data>
   <data name="LauncherUnavailable" xml:space="preserve">
     <value>could not get the release from GitHub</value>
@@ -842,7 +842,7 @@
     <value>Low storage on the device: {0} MB free, about {1} MB needed. Clearing app cache…</value>
   </data>
   <data name="LTvDescription" xml:space="preserve">
-    <value>An open-source launcher (GPL-3.0) without ad rows and recommendations — the one ChistyTV installs. Minimal, with a Wi-Fi data usage widget and an OLED-friendly screensaver. The APK for the device's processor is downloaded from the author's GitHub. If the Home button still opens the stock screen on Google TV: on the TV, turn on “Settings → Accessibility → Home Button Fix (LTvLauncher)”.</value>
+    <value>An open-source launcher (GPL-3.0) without ad rows and recommendations. Minimal, with a Wi-Fi data usage widget and an OLED-friendly screensaver. The APK for the device's processor is downloaded from the author's GitHub. If the Home button still opens the stock screen on Google TV: on the TV, turn on “Settings → Accessibility → Home Button Fix (LTvLauncher)”.</value>
   </data>
   <data name="MakeHomeFailedPrefix" xml:space="preserve">
     <value> Couldn't make it the home screen: </value>
@@ -1637,5 +1637,92 @@ incl. cache: {2}</value>
   </data>
   <data name="VpnBlocksFormat" xml:space="preserve">
     <value>Traffic to the device goes through “{0}” — a VPN on the computer blocks access to the home network. Turn it off or allow local network access in it.</value>
+  </data>
+  <data name="CleanYourTvLauncherDescription" xml:space="preserve">
+    <value>An ad-free CleanYourTV home screen for Android TV 8 and newer. Version 3.6 comes from the ChistyTV release and is verified with SHA-256.</value>
+  </data>
+  <data name="ApkIntegrityFailed" xml:space="preserve">
+    <value>The APK did not match the expected checksum.</value>
+  </data>
+  <data name="HomeChangeNotApplied" xml:space="preserve">
+    <value>The TV did not confirm the home screen change. Choose the home screen in TV settings and try again.</value>
+  </data>
+  <data name="NoStockHomeAvailable" xml:space="preserve">
+    <value>No stock home screen is available. Restore or enable it first.</value>
+  </data>
+  <data name="UndoStockDefaultHome" xml:space="preserve">
+    <value>Return the Home button to the stock home screen</value>
+  </data>
+  <data name="PrivacySamba" xml:space="preserve">
+    <value>Samba TV identifies what is on screen, including HDMI content, to target ads.</value>
+  </data>
+  <data name="PrivacySambaUi" xml:space="preserve">
+    <value>Samba TV consent and privacy controls for content recognition.</value>
+  </data>
+  <data name="PrivacyTclTtvs" xml:space="preserve">
+    <value>Hosts the Samba TV content recognition service. On some models it also updates the firmware.</value>
+  </data>
+  <data name="ApkWrongSignerFormat" xml:space="preserve">
+    <value>The APK certificate does not match the expected certificate for {0}.</value>
+  </data>
+  <data name="LeanKeyDescription" xml:space="preserve">
+    <value>An Android TV keyboard with a Russian layout.</value>
+  </data>
+  <data name="GboardBundleFormat" xml:space="preserve">
+    <value>{0} is an APK bundle. Select a standalone Gboard APK.</value>
+  </data>
+  <data name="GboardNotApkFormat" xml:space="preserve">
+    <value>Could not read {0} as an APK.</value>
+  </data>
+  <data name="GboardWrongPackageFormat" xml:space="preserve">
+    <value>The Gboard package was not found in {0}.</value>
+  </data>
+  <data name="GboardNotGoogleFormat" xml:space="preserve">
+    <value>The Google certificate was not found in {0}.</value>
+  </data>
+  <data name="InstallKeyboardButton.Label" xml:space="preserve">
+    <value>Install keyboard…</value>
+  </data>
+  <data name="InstallKeyboardButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Install LeanKey or Gboard on Android TV</value>
+  </data>
+  <data name="KeyboardTvOnly" xml:space="preserve">
+    <value>Keyboard installation is available for Android TV.</value>
+  </data>
+  <data name="GboardFromFile" xml:space="preserve">
+    <value>Gboard from a file</value>
+  </data>
+  <data name="GboardFileDescription" xml:space="preserve">
+    <value>Choose a standalone Gboard APK compatible with your TV.</value>
+  </data>
+  <data name="MakeDefaultKeyboard" xml:space="preserve">
+    <value>Make this the default keyboard</value>
+  </data>
+  <data name="KeyboardContinue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="KeyboardPreviousUnknown" xml:space="preserve">
+    <value>The previous keyboard could not be determined. Select the new keyboard in TV settings.</value>
+  </data>
+  <data name="KeyboardSwitchFailed" xml:space="preserve">
+    <value>The TV did not confirm the keyboard change.</value>
+  </data>
+  <data name="KeyboardStillActive" xml:space="preserve">
+    <value>This keyboard is active. Select another keyboard first.</value>
+  </data>
+  <data name="KeyboardImeUnavailable" xml:space="preserve">
+    <value>The installed keyboard was not found in the TV’s list of input methods.</value>
+  </data>
+  <data name="UndoKeyboardFormat" xml:space="preserve">
+    <value>Restore the previous keyboard {0} ({1:g})</value>
+  </data>
+  <data name="KeyboardInstalledFormat" xml:space="preserve">
+    <value>{0} is installed.</value>
+  </data>
+  <data name="KeyboardDefaultChanged" xml:space="preserve">
+    <value>It is selected as the default keyboard.</value>
+  </data>
+  <data name="LeanKeyWrongPackage" xml:space="preserve">
+    <value>The downloaded APK does not contain the LeanKey package.</value>
   </data>
 </root>

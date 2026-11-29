@@ -57,6 +57,8 @@ public sealed partial class PackageAdvisor
             @"^android\.ext\.(services|shared)$", @"^com\.(google\.)?android\.sdksandbox$", @"^com\.android\.location\.fused$",
             @"^com\.(google\.)?android\.(ext\.services|ext\.shared|modulemetadata)$",
             @"^com\.google\.android\.overlay\.modules", @"^com\.cltv\.mal$", @"^com\.mediatek\.(tis|tv\.agent)$",
+            // На части TCL TTVS также отвечает за обновления прошивки.
+            @"^com\.tcl\.ttvs$",
             // Телефон
             @"^com\.android\.phone$", @"^com\.android\.server\.telecom$", @"^com\.android\.providers\.",
             "permissioncontroller", @"^com\.android\.shell$", "honeyboard",
@@ -104,6 +106,12 @@ public sealed partial class PackageAdvisor
 
     public static bool IsProtected(string package, bool isSystem) =>
         isSystem && ProtectPatterns.Any(p => p.IsMatch(package));
+
+    public bool IsCleanupPackage(string package) =>
+        _byId.TryGetValue(package, out var entry) && entry.Action == "disable";
+
+    public bool IsKnownStockHome(string package) =>
+        _byId.TryGetValue(package, out var entry) && entry.Launcher;
 
     /// <summary>Платформы (Яндекс ТВ, Google TV…), определённые по установленным пакетам и производителю.</summary>
     public IReadOnlyList<(string Id, string Name)> DetectPlatforms(IReadOnlySet<string> installed, string? manufacturer, string? brand)
