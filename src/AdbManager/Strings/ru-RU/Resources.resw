@@ -925,6 +925,12 @@
   <data name="McpOpenCodeHeader" xml:space="preserve">
     <value>OpenCode — opencode.json (в проекте или ~/.config/opencode/)</value>
   </data>
+  <data name="McpGigaCodeHeader" xml:space="preserve">
+    <value>GigaCode CLI — выполните команду в терминале</value>
+  </data>
+  <data name="McpGigaCodeCheck" xml:space="preserve">
+    <value>Запустите или перезапустите gigacode и введите /mcp, чтобы проверить подключение adb-manager.</value>
+  </data>
   <data name="McpJsonHeader" xml:space="preserve">
     <value>Cursor, Windsurf, .mcp.json и другие</value>
   </data>

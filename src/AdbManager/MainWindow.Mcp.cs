@@ -140,6 +140,8 @@ public sealed partial class MainWindow
                 Snippet(Res.Get("McpJsonHeader"), json.ToJsonString()),
                 Snippet(Res.Get("McpClaudeDesktopHeader"), desktop.ToJsonString()),
                 Snippet(Res.Get("McpOpenCodeHeader"), opencode.ToJsonString()),
+                Snippet(Res.Get("McpGigaCodeHeader"), $"gigacode mcp add --transport http adb-manager {url}"),
+                new TextBlock { Text = Res.Get("McpGigaCodeCheck"), TextWrapping = TextWrapping.Wrap },
             },
         };
 
