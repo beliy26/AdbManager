@@ -68,7 +68,7 @@ The interface is available in English and Russian.
 **AI agents (MCP)**
 - “… → Agents (MCP)…” turns on an [MCP server](https://modelcontextprotocol.io) at `http://localhost:47037/mcp`: while the app is open, Claude Code, Cursor, VS Code, OpenCode and other agents can work with the selected device — list devices and apps with advice, freeze, enable, uninstall, install APKs, read the change journal, take a screenshot, check device status (model and Android version, CPU load and the busiest processes, memory, free space, battery, temperatures).
 - The same rules as for the buttons: protected packages, the only home screen and TV inputs are off limits (expert mode does not apply to agents), a backup is made before changes, every action is journaled, and “Undo changes” reverts agent actions too.
-- Claude Code: `claude mcp add --transport http adb-manager http://localhost:47037/mcp`; ready-made JSON for other agents is in the same dialog. Only connections from this computer are accepted.
+- The dialog includes setup commands and configuration examples for Codex, OpenCode, Claude Code, Claude Desktop, GigaCode CLI, and VS Code. The server accepts connections from this computer only.
 
 **Other**
 - “… → About” shows the version (also in the title bar) and links to the website, source code, changelog and licenses; “Check for updates” compares it with the latest GitHub release.

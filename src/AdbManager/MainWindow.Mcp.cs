@@ -81,6 +81,7 @@ public sealed partial class MainWindow
                 new TextBlock { Text = header, TextWrapping = TextWrapping.Wrap },
                 new TextBox
                 {
+                    AcceptsReturn = text.Contains('\n'),
                     Text = text,
                     IsReadOnly = true,
                     TextWrapping = TextWrapping.Wrap,
@@ -89,6 +90,19 @@ public sealed partial class MainWindow
                 },
             },
         };
+
+        Expander Client(string name, params UIElement[] methods)
+        {
+            var panel = new StackPanel { Spacing = 8 };
+            foreach (var method in methods) panel.Children.Add(method);
+            return new Expander
+            {
+                Header = name,
+                Content = panel,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+            };
+        }
 
         var status = new TextBlock { TextWrapping = TextWrapping.Wrap };
         var toggle = new ToggleSwitch { Header = Res.Get("McpServerToggle"), IsOn = _mcp?.IsRunning == true };
@@ -119,13 +133,21 @@ public sealed partial class MainWindow
                 ["adb-manager"] = new JsonObject { ["command"] = "npx", ["args"] = new JsonArray("mcp-remote", url) },
             },
         };
+        var opencodeServers = new JsonObject
+        {
+            ["adb-manager"] = new JsonObject { ["type"] = "remote", ["url"] = url },
+        };
         var opencode = new JsonObject
         {
-            ["$schema"] = "https://opencode.ai/config.json",
-            ["mcp"] = new JsonObject
-            {
-                ["adb-manager"] = new JsonObject { ["type"] = "remote", ["url"] = url, ["enabled"] = true },
-            },
+            ["mcp"] = new JsonObject { ["servers"] = opencodeServers },
+        };
+        var gigacode = new JsonObject
+        {
+            ["mcpServers"] = new JsonObject { ["adb-manager"] = new JsonObject { ["httpUrl"] = url } },
+        };
+        var vscode = new JsonObject
+        {
+            ["servers"] = json["mcpServers"]!.DeepClone(),
         };
         var content = new StackPanel
         {
@@ -136,12 +158,25 @@ public sealed partial class MainWindow
                 new TextBlock { Text = Res.Get("McpIntro"), TextWrapping = TextWrapping.Wrap },
                 toggle,
                 status,
-                Snippet(Res.Get("McpClaudeCodeHeader"), $"claude mcp add --transport http adb-manager {url}"),
+                new TextBlock { Text = Res.Get("McpConfigHint"), TextWrapping = TextWrapping.Wrap },
+                Client("Codex",
+                    Snippet(Res.Get("McpCodexCliHeader"), $"codex mcp add adb-manager --url {url}"),
+                    Snippet(Res.Get("McpCodexTomlHeader"), $"[mcp_servers.adb-manager]\nurl = \"{url}\"")),
+                Client("OpenCode",
+                    Snippet(Res.Get("McpOpenCodeCliHeader"), $"opencode mcp add adb-manager --url {url}"),
+                    Snippet(Res.Get("McpOpenCodeHeader"), opencode.ToJsonString())),
+                Client("Claude",
+                    Snippet(Res.Get("McpClaudeCodeHeader"), $"claude mcp add --transport http adb-manager {url}"),
+                    Snippet(Res.Get("McpClaudeCodeJsonHeader"), json.ToJsonString()),
+                    Snippet(Res.Get("McpClaudeDesktopHeader"), desktop.ToJsonString())),
+                Client("GigaCode CLI",
+                    Snippet(Res.Get("McpGigaCodeHeader"), $"gigacode mcp add --transport http adb-manager {url}"),
+                    Snippet(Res.Get("McpGigaCodeJsonHeader"), gigacode.ToJsonString()),
+                    new TextBlock { Text = Res.Get("McpGigaCodeCheck"), TextWrapping = TextWrapping.Wrap }),
+                Client("VS Code",
+                    Snippet(Res.Get("McpVsCodeAddHeader"), url),
+                    Snippet(Res.Get("McpVsCodeJsonHeader"), vscode.ToJsonString())),
                 Snippet(Res.Get("McpJsonHeader"), json.ToJsonString()),
-                Snippet(Res.Get("McpClaudeDesktopHeader"), desktop.ToJsonString()),
-                Snippet(Res.Get("McpOpenCodeHeader"), opencode.ToJsonString()),
-                Snippet(Res.Get("McpGigaCodeHeader"), $"gigacode mcp add --transport http adb-manager {url}"),
-                new TextBlock { Text = Res.Get("McpGigaCodeCheck"), TextWrapping = TextWrapping.Wrap },
             },
         };
 

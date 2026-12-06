@@ -922,8 +922,32 @@
   <data name="McpIntro" xml:space="preserve">
     <value>While the program is open, AI agents can work with the selected device: list apps with advice, freeze, enable, uninstall and install them. Protected packages are off limits to agents even in expert mode. Every agent action is written to the journal and can be reverted with “Undo changes”. Each call is confirmed in the agent itself.</value>
   </data>
+  <data name="McpClaudeCodeJsonHeader" xml:space="preserve">
+    <value>Claude Code — .mcp.json in the project root</value>
+  </data>
+  <data name="McpOpenCodeCliHeader" xml:space="preserve">
+    <value>OpenCode — run in the project folder. Add --global for all projects. Check with opencode mcp list.</value>
+  </data>
   <data name="McpOpenCodeHeader" xml:space="preserve">
-    <value>OpenCode — opencode.json (in the project or ~/.config/opencode/)</value>
+    <value>OpenCode — opencode.json in the project or ~/.config/opencode/</value>
+  </data>
+  <data name="McpGigaCodeJsonHeader" xml:space="preserve">
+    <value>JSON — .gigacode/settings.json in the project or ~/.gigacode/settings.json for all projects</value>
+  </data>
+  <data name="McpVsCodeAddHeader" xml:space="preserve">
+    <value>In the Command Palette, run MCP: Add Server, choose HTTP, paste this URL and enter adb-manager as the server ID.</value>
+  </data>
+  <data name="McpVsCodeJsonHeader" xml:space="preserve">
+    <value>Workspace configuration — .vscode/mcp.json</value>
+  </data>
+  <data name="McpCodexCliHeader" xml:space="preserve">
+    <value>Run in a terminal. Check the configuration with codex mcp list.</value>
+  </data>
+  <data name="McpCodexTomlHeader" xml:space="preserve">
+    <value>Manual setup — ~/.codex/config.toml or .codex/config.toml in a trusted project.</value>
+  </data>
+  <data name="McpConfigHint" xml:space="preserve">
+    <value>Choose a client and one setup method. If a configuration file already exists, merge the adb-manager entry into it.</value>
   </data>
   <data name="McpGigaCodeHeader" xml:space="preserve">
     <value>GigaCode CLI — run this command in a terminal</value>
@@ -932,7 +956,7 @@
     <value>Start or restart gigacode and enter /mcp to check the adb-manager connection.</value>
   </data>
   <data name="McpJsonHeader" xml:space="preserve">
-    <value>Cursor, Windsurf, .mcp.json and others</value>
+    <value>Other</value>
   </data>
   <data name="McpRunningFormat" xml:space="preserve">
     <value>Running at {0}. Accepts connections from this computer only.</value>
