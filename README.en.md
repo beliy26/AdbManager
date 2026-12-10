@@ -49,7 +49,7 @@ The interface is available in English and Russian.
 - Check boxes and bulk actions; **selection presets** with export and import; save APKs to the PC; copy the app list as a prompt for an LLM.
 
 **Ad and telemetry removal**
-- **Advice column** — “Can be disabled”, “Optional”, “Keep”, “Protected”. Sources: the [ChistyTV](https://github.com/by-sonic/chistytv) database, [CleanYourTV](https://github.com/Gathin23/cleanyourtv) lists for 540+ TV models (1,900+ packages), and our own list of phone bloatware.
+- **Advice column** — “Can be disabled”, “Optional”, “Keep”, “Protected”. The advice draws on [ChistyTV](https://github.com/by-sonic/chistytv), our phone bloatware list, and [CleanYourTV](https://github.com/Gathin23/cleanyourtv), which contributes 1,919 packages from 542 TV and streaming-device lists in version 1.16.0.
 - **Protection**: critical system packages, the only home screen and TV inputs (HDMI/AV/tuner) can't be frozen or removed. **Expert mode** lifts the protection after a warning.
 - **Privacy audit** — the system voice assistant, apps that used the microphone, known ACR and telemetry.
 - **Private DNS** — AdGuard, AdGuard Family or a custom server; if DNS-over-TLS is blocked by the provider, the previous DNS is restored automatically. The check asks for a fresh name (not from the device cache) and, on Android 10+, Android's own network validation.
