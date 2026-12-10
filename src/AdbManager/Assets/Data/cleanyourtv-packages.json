@@ -1,6 +1,6 @@
 {
  "source": "https://github.com/Gathin23/cleanyourtv (MIT), examples/*/debloat.txt",
- "commit": "65397b9bf05da6f33154af22911903c77cd23034",
+ "commit": "e48b61303a96f5b1af30b9b879355d3d8863c72a",
  "platforms": [],
  "packages": [
   {
@@ -102,6 +102,13 @@
    "models": 1
   },
   {
+   "id": "android.autoinstalls.config.caixun",
+   "platform": "any",
+   "action": "ask",
+   "title": "Play Auto Install config: partner apps pushed through Play",
+   "models": 1
+  },
+  {
    "id": "android.autoinstalls.config.fomovie",
    "platform": "any",
    "action": "ask",
@@ -120,14 +127,14 @@
    "platform": "any",
    "action": "ask",
    "title": "silently installs partner apps",
-   "models": 64
+   "models": 65
   },
   {
    "id": "android.autoinstalls.config.haier.hanyang",
    "platform": "any",
    "action": "ask",
    "title": "Haier auto-install stub",
-   "models": 2
+   "models": 3
   },
   {
    "id": "android.autoinstalls.config.hisense",
@@ -232,7 +239,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Play auto-install of partner apps",
-   "models": 6
+   "models": 7
   },
   {
    "id": "android.autoinstalls.config.sharp",
@@ -267,7 +274,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Play auto-install of partner apps",
-   "models": 29
+   "models": 30
   },
   {
    "id": "android.autoinstalls.config.tcl.device",
@@ -1681,7 +1688,7 @@
    "platform": "any",
    "action": "disable",
    "title": "Privacy Sandbox ad services",
-   "models": 96
+   "models": 98
   },
   {
    "id": "com.android.backupconfirm",
@@ -1870,7 +1877,7 @@
    "platform": "any",
    "action": "ask",
    "title": "federated learning for the above",
-   "models": 85
+   "models": 87
   },
   {
    "id": "com.android.gallery3d",
@@ -2017,7 +2024,7 @@
    "platform": "any",
    "action": "disable",
    "title": "on-device ad personalisation",
-   "models": 88
+   "models": 90
   },
   {
    "id": "com.android.onetimeinitializer",
@@ -2045,7 +2052,7 @@
    "platform": "any",
    "action": "ask",
    "title": "printing",
-   "models": 163
+   "models": 167
   },
   {
    "id": "com.android.protips",
@@ -2171,7 +2178,7 @@
    "platform": "any",
    "action": "disable",
    "title": "feedback consent prompt",
-   "models": 111
+   "models": 113
   },
   {
    "id": "com.android.uwb.resources",
@@ -3151,7 +3158,7 @@
    "platform": "any",
    "action": "ask",
    "title": "boot receiver: re-enabled disabled apps at every boot until this was off",
-   "models": 2
+   "models": 3
   },
   {
    "id": "com.cvte.industries",
@@ -3207,6 +3214,13 @@
    "platform": "any",
    "action": "ask",
    "title": "com.cvte.tv.audiotest",
+   "models": 1
+  },
+  {
+   "id": "com.cvte.tv.cvte_help",
+   "platform": "any",
+   "action": "ask",
+   "title": "CVTE help app",
    "models": 1
   },
   {
@@ -4019,7 +4033,7 @@
    "platform": "any",
    "action": "ask",
    "title": "data-saver VPN",
-   "models": 39
+   "models": 40
   },
   {
    "id": "com.google.android.apps.pixelmigrate",
@@ -4054,7 +4068,7 @@
    "platform": "any",
    "action": "ask",
    "title": "ambient mode screensaver",
-   "models": 79
+   "models": 80
   },
   {
    "id": "com.google.android.apps.tv.launcherx.overlay",
@@ -4071,11 +4085,18 @@
    "models": 1
   },
   {
+   "id": "com.google.android.audioproxy",
+   "platform": "any",
+   "action": "ask",
+   "title": "com.google.android.audioproxy",
+   "models": 1
+  },
+  {
    "id": "com.google.android.backdrop",
    "platform": "any",
    "action": "ask",
    "title": "ambient screensaver",
-   "models": 110
+   "models": 112
   },
   {
    "id": "com.google.android.backuptransport",
@@ -4117,7 +4138,7 @@
    "platform": "any",
    "action": "disable",
    "title": "Market Feedback Agent",
-   "models": 402
+   "models": 407
   },
   {
    "id": "com.google.android.googlequicksearchbox",
@@ -4166,7 +4187,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Google Assistant / voice search",
-   "models": 148
+   "models": 149
   },
   {
    "id": "com.google.android.leanbacklauncher.partnercustomizer",
@@ -4194,7 +4215,7 @@
    "platform": "any",
    "action": "ask",
    "title": "re-enable if you need the screen reader",
-   "models": 97
+   "models": 99
   },
   {
    "id": "com.google.android.music",
@@ -4215,21 +4236,21 @@
    "platform": "any",
    "action": "ask",
    "title": "one-time setup leftovers",
-   "models": 88
+   "models": 91
   },
   {
    "id": "com.google.android.partnersetup",
    "platform": "any",
    "action": "ask",
    "title": "partner-app attribution",
-   "models": 206
+   "models": 211
   },
   {
    "id": "com.google.android.play.games",
    "platform": "any",
    "action": "ask",
    "title": "Play Games",
-   "models": 313
+   "models": 318
   },
   {
    "id": "com.google.android.printservice.recommendation",
@@ -4264,7 +4285,7 @@
    "platform": "any",
    "action": "ask",
    "title": "calendar sync",
-   "models": 168
+   "models": 173
   },
   {
    "id": "com.google.android.syncadapters.contacts",
@@ -4278,7 +4299,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Google text-to-speech",
-   "models": 43
+   "models": 44
   },
   {
    "id": "com.google.android.tv",
@@ -4306,7 +4327,7 @@
    "platform": "any",
    "action": "disable",
    "title": "bug report uploader",
-   "models": 76
+   "models": 77
   },
   {
    "id": "com.google.android.tv.dfuservice",
@@ -4341,7 +4362,7 @@
    "platform": "any",
    "action": "disable",
    "title": "recommendation rows for the stock launcher",
-   "models": 200
+   "models": 204
   },
   {
    "id": "com.google.android.tvsetup.partnercustomizer",
@@ -4362,7 +4383,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Play Movies & TV",
-   "models": 209
+   "models": 211
   },
   {
    "id": "com.google.android.voicesearch",
@@ -4390,7 +4411,7 @@
    "platform": "any",
    "action": "ask",
    "title": "YouTube Music",
-   "models": 166
+   "models": 167
   },
   {
    "id": "com.google.android.youtube.tvunplugged",
@@ -4586,7 +4607,7 @@
    "platform": "any",
    "action": "ask",
    "title": "\"TV housekeeper\" cleaner",
-   "models": 7
+   "models": 8
   },
   {
    "id": "com.haier.uhome.messageboard",
@@ -4635,7 +4656,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Haier smart-device service",
-   "models": 8
+   "models": 9
   },
   {
    "id": "com.haystack.android",
@@ -6280,7 +6301,7 @@
    "platform": "any",
    "action": "ask",
    "title": "partner rows for the stock launcher",
-   "models": 25
+   "models": 26
   },
   {
    "id": "com.mediatek.androidbox",
@@ -6874,8 +6895,8 @@
    "id": "com.nes.bugreportsender",
    "platform": "any",
    "action": "disable",
-   "title": "NES bug report mailer (INTERNET, GET_ACCOUNTS)",
-   "models": 2
+   "title": "NES bug report mailer",
+   "models": 3
   },
   {
    "id": "com.nes.coreservice",
@@ -6896,14 +6917,14 @@
    "platform": "any",
    "action": "ask",
    "title": "DVB factory play test",
-   "models": 4
+   "models": 5
   },
   {
    "id": "com.nes.leanbacklauncher.partnercustomizer",
    "platform": "any",
    "action": "ask",
    "title": "Nokia's Shop/Discover row config for the stock launcher",
-   "models": 3
+   "models": 4
   },
   {
    "id": "com.nes.skywayclient",
@@ -7456,7 +7477,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Qterics device agent",
-   "models": 45
+   "models": 46
   },
   {
    "id": "com.realsil.ota",
@@ -8471,7 +8492,7 @@
    "platform": "any",
    "action": "ask",
    "title": "SDDP model/MAC/IP broadcast for Control4-style home",
-   "models": 24
+   "models": 25
   },
   {
    "id": "com.sony.dtv.b2b.webappruntimedrm",
@@ -8485,7 +8506,7 @@
    "platform": "any",
    "action": "ask",
    "title": "BIVL content service list (feeds Discover)",
-   "models": 23
+   "models": 24
   },
   {
    "id": "com.sony.dtv.bravialifehack",
@@ -8569,7 +8590,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Help tile",
-   "models": 35
+   "models": 36
   },
   {
    "id": "com.sony.dtv.customersupport.provider.res",
@@ -8583,7 +8604,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Sony device agent / remote support",
-   "models": 45
+   "models": 46
   },
   {
    "id": "com.sony.dtv.demo",
@@ -8597,14 +8618,14 @@
    "platform": "any",
    "action": "disable",
    "title": "Shop demo mode",
-   "models": 17
+   "models": 18
   },
   {
    "id": "com.sony.dtv.demosupport",
    "platform": "any",
    "action": "disable",
    "title": "Retail demo support",
-   "models": 36
+   "models": 37
   },
   {
    "id": "com.sony.dtv.demosystemsupport",
@@ -8632,7 +8653,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Sony Discover content bar",
-   "models": 23
+   "models": 24
   },
   {
    "id": "com.sony.dtv.discovery.plugin.wasuplugin",
@@ -8709,7 +8730,7 @@
    "platform": "any",
    "action": "ask",
    "title": "i-Manual",
-   "models": 22
+   "models": 23
   },
   {
    "id": "com.sony.dtv.indiametarecommendation",
@@ -8793,7 +8814,7 @@
    "platform": "any",
    "action": "disable",
    "title": "shop-mode demo",
-   "models": 40
+   "models": 41
   },
   {
    "id": "com.sony.dtv.mysony",
@@ -8982,7 +9003,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Sony help tile",
-   "models": 38
+   "models": 39
   },
   {
    "id": "com.sony.dtv.smarthomesettings",
@@ -9003,7 +9024,7 @@
    "platform": "any",
    "action": "disable",
    "title": "bug report uploader",
-   "models": 28
+   "models": 29
   },
   {
    "id": "com.sony.dtv.sonyloglevelsettingsys",
@@ -9024,7 +9045,7 @@
    "platform": "any",
    "action": "disable",
    "title": "Sony Select app store/promo tile",
-   "models": 42
+   "models": 43
   },
   {
    "id": "com.sony.dtv.sonyselect.overlay",
@@ -9087,7 +9108,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Sony tweaks to the stock home rows",
-   "models": 13
+   "models": 14
   },
   {
    "id": "com.sony.dtv.tvlaunchercustomizer.overlay.apporder",
@@ -9150,14 +9171,14 @@
    "platform": "any",
    "action": "ask",
    "title": "DLNA renderer",
-   "models": 15
+   "models": 14
   },
   {
    "id": "com.sony.huey.dlna.renderersettings",
    "platform": "any",
    "action": "ask",
    "title": "com.sony.huey.dlna.renderersettings",
-   "models": 14
+   "models": 13
   },
   {
    "id": "com.sony.rvu",
@@ -9185,14 +9206,14 @@
    "platform": "any",
    "action": "ask",
    "title": "DLNA media server/renderer",
-   "models": 15
+   "models": 14
   },
   {
    "id": "com.sonyericsson.dlna.dtcpplayer",
    "platform": "any",
    "action": "ask",
    "title": "com.sonyericsson.dlna.dtcpplayer",
-   "models": 3
+   "models": 2
   },
   {
    "id": "com.sonyericsson.idd.agent",
@@ -9507,7 +9528,7 @@
    "platform": "any",
    "action": "disable",
    "title": "retail demo stickers",
-   "models": 84
+   "models": 85
   },
   {
    "id": "com.tcl.eva",
@@ -9521,7 +9542,7 @@
    "platform": "any",
    "action": "disable",
    "title": "store demo",
-   "models": 26
+   "models": 27
   },
   {
    "id": "com.tcl.externaldevice.update",
@@ -9591,7 +9612,7 @@
    "platform": "any",
    "action": "ask",
    "title": "hotel-mode portal",
-   "models": 19
+   "models": 20
   },
   {
    "id": "com.tcl.imageplayer",
@@ -9612,7 +9633,7 @@
    "platform": "any",
    "action": "ask",
    "title": "TCL TIAS background service",
-   "models": 20
+   "models": 21
   },
   {
    "id": "com.tcl.keyhelp",
@@ -9626,7 +9647,7 @@
    "platform": "any",
    "action": "disable",
    "title": "log capture and upload",
-   "models": 41
+   "models": 42
   },
   {
    "id": "com.tcl.m",
@@ -9647,7 +9668,7 @@
    "platform": "any",
    "action": "disable",
    "title": "TCL push messages and promos",
-   "models": 68
+   "models": 69
   },
   {
    "id": "com.tcl.micmanager",
@@ -9675,7 +9696,7 @@
    "platform": "any",
    "action": "ask",
    "title": "e-manual",
-   "models": 39
+   "models": 40
   },
   {
    "id": "com.tcl.overseasappshow",
@@ -9689,7 +9710,7 @@
    "platform": "any",
    "action": "ask",
    "title": "TCL tweaks to Google TV home rows",
-   "models": 58
+   "models": 59
   },
   {
    "id": "com.tcl.partnercustomizer.resource",
@@ -9759,7 +9780,7 @@
    "platform": "any",
    "action": "ask",
    "title": "bundles a silent app installer",
-   "models": 6
+   "models": 7
   },
   {
    "id": "com.tcl.sticker",
@@ -9815,7 +9836,7 @@
    "platform": "any",
    "action": "ask",
    "title": "TCL TV+ content app",
-   "models": 8
+   "models": 9
   },
   {
    "id": "com.tcl.tv.tclchannel",
@@ -9836,7 +9857,7 @@
    "platform": "any",
    "action": "ask",
    "title": "pushes TCL content to the home screen at boot",
-   "models": 50
+   "models": 51
   },
   {
    "id": "com.tcl.tvhealthcheck",
@@ -9885,7 +9906,7 @@
    "platform": "any",
    "action": "disable",
    "title": "TCL account sign-in nags",
-   "models": 60
+   "models": 61
   },
   {
    "id": "com.tcl.versionUpdateApp",
@@ -10270,7 +10291,7 @@
    "platform": "any",
    "action": "ask",
    "title": "factory test, listens for USB sticks",
-   "models": 5
+   "models": 6
   },
   {
    "id": "com.valvesoftware.steamlink",
@@ -10774,7 +10795,7 @@
    "platform": "any",
    "action": "ask",
    "title": "factory Wi-Fi verification",
-   "models": 5
+   "models": 6
   },
   {
    "id": "com.xgimi.bugreportsender",
@@ -10788,7 +10809,7 @@
    "platform": "any",
    "action": "ask",
    "title": "factory burn-in test, runs on boot",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.xgimi.datareporter",
@@ -10837,7 +10858,7 @@
    "platform": "any",
    "action": "ask",
    "title": "factory menu, file transfer and burn-in services",
-   "models": 5
+   "models": 6
   },
   {
    "id": "com.xgimi.msgcenter",
@@ -11775,7 +11796,7 @@
    "platform": "any",
    "action": "disable",
    "title": "retail demo mode",
-   "models": 92
+   "models": 94
   },
   {
    "id": "fusion.android.tv.demo2",
@@ -13098,14 +13119,14 @@
    "platform": "any",
    "action": "disable",
    "title": "automatic content recognition",
-   "models": 36
+   "models": 37
   },
   {
    "id": "tv.anoki.acr.controller",
    "platform": "any",
    "action": "disable",
    "title": "Anoki automatic content recognition",
-   "models": 20
+   "models": 21
   },
   {
    "id": "tv.arte.plus7",
@@ -13231,7 +13252,7 @@
    "platform": "any",
    "action": "disable",
    "title": "Samba TV fingerprints what's on screen",
-   "models": 39
+   "models": 40
   },
   {
    "id": "tv.samba.ssm.ui",
