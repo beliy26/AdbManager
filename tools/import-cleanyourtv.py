@@ -31,7 +31,7 @@ KEEP_ASK_RE = re.compile(r"\b(smb|file[- ]sharing|file manager)\b", re.IGNORECAS
 
 # Сами приложения, а не реклама: «ad» в имени MX Player, лаунчер с рекламными рядами (всё равно главный
 # экран), онлайн-кинотеатр, у которого в описании упомянута реклама на постерах.
-ASK = {"com.mxtech.videoplayer.ad", "com.zeasn.rca.toptech", "net.fetnet.fetvod.tv"}
+ASK = {"com.mxtech.videoplayer.ad", "com.zeasn.rca.toptech", "net.fetnet.fetvod.tv", "ru.haier.evo"}
 
 # Главный экран и мастер настройки отключаются в CleanYourTV только после установки своего лаунчера;
 # без него ТВ остаётся без Home. Их в базу не берём (ещё и защищены в программе).
@@ -40,6 +40,7 @@ SKIP = {
     "com.google.android.apps.tv.launcherx",
     "com.google.android.leanbacklauncher",
     "com.google.android.tungsten.setupwraith",
+    "com.oranth.tvlauncher",
 }
 
 

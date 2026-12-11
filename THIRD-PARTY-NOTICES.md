@@ -44,7 +44,7 @@ SOFTWARE.
 
 Файл `Assets/Data/cleanyourtv-packages.json` собран скриптом `tools/import-cleanyourtv.py` из списков
 `examples/*/debloat.txt` проекта [CleanYourTV](https://github.com/Gathin23/cleanyourtv)
-(коммит `e48b61303a96f5b1af30b9b879355d3d8863c72a`). Оттуда же — правила защиты главного экрана, системных пакетов (`CORE_RE`) и
+(коммит `e63c72080a417a129c555c1c275c7c733bf718ac`). Оттуда же — правила защиты главного экрана, системных пакетов (`CORE_RE`) и
 входов HDMI/AV (`tools/disable.sh`), проверка после обновления прошивки (`tools/check.py`) и каталог
 пакетов аудита приватности (`tools/privacy.py`), переписанные на C#.
 
