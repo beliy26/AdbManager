@@ -1755,4 +1755,25 @@ incl. cache: {2}</value>
   <data name="LeanKeyWrongPackage" xml:space="preserve">
     <value>The downloaded APK does not contain the LeanKey package.</value>
   </data>
+  <data name="AutoDownloadUpdatesButton.Label" xml:space="preserve">
+    <value>Download updates automatically</value>
+  </data>
+  <data name="UpdateInstall" xml:space="preserve">
+    <value>Download update</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Downloading and verifying the update…</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>The update is ready. Restart the app to install it.</value>
+  </data>
+  <data name="UpdateRestart" xml:space="preserve">
+    <value>Install and restart</value>
+  </data>
+  <data name="UpdateInstallFailed" xml:space="preserve">
+    <value>Could not update the app</value>
+  </data>
+  <data name="UpdateWaitForOperation" xml:space="preserve">
+    <value>Wait for the device operation to finish</value>
+  </data>
 </root>

@@ -1755,4 +1755,25 @@
   <data name="LeanKeyWrongPackage" xml:space="preserve">
     <value>Скачанный APK не содержит пакет LeanKey.</value>
   </data>
+  <data name="AutoDownloadUpdatesButton.Label" xml:space="preserve">
+    <value>Загружать обновления автоматически</value>
+  </data>
+  <data name="UpdateInstall" xml:space="preserve">
+    <value>Загрузить обновление</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Загрузка и проверка обновления…</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Обновление готово. Перезапустите приложение, чтобы установить его.</value>
+  </data>
+  <data name="UpdateRestart" xml:space="preserve">
+    <value>Установить и перезапустить</value>
+  </data>
+  <data name="UpdateInstallFailed" xml:space="preserve">
+    <value>Не удалось обновить приложение</value>
+  </data>
+  <data name="UpdateWaitForOperation" xml:space="preserve">
+    <value>Дождитесь завершения операции на устройстве</value>
+  </data>
 </root>

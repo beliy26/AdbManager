@@ -296,6 +296,8 @@
                                         <FontIcon Glyph="&#xE895;" />
                                     </AppBarButton.Icon>
                                 </AppBarButton>
+                                <AppBarToggleButton x:Uid="AutoDownloadUpdatesButton" x:Name="AutoDownloadUpdatesButton"
+                                                    Click="AutoDownloadUpdates_Click" />
                                 <AppBarButton x:Uid="AboutButton" x:Name="AboutButton" Click="About_Click">
                                     <AppBarButton.Icon>
                                         <FontIcon Glyph="&#xE946;" />
@@ -367,8 +369,9 @@
                         <InfoBar x:Uid="UpdateBar" x:Name="UpdateBar" IsOpen="False" IsClosable="True" Severity="Informational"
                                  CloseButtonClick="UpdateBar_CloseButtonClick">
                             <InfoBar.ActionButton>
-                                <Button x:Uid="UpdateDownloadButton" Click="UpdateDownload_Click" />
+                                <Button x:Name="UpdateInstallButton" Click="UpdateInstall_Click" />
                             </InfoBar.ActionButton>
+                            <HyperlinkButton x:Uid="UpdateDownloadButton" Click="UpdateDownload_Click" />
                         </InfoBar>
                         <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="True" />
                     </StackPanel>

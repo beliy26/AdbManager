@@ -1,11 +1,14 @@
 using System.Net.Http.Headers;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 
 namespace AdbManager.Services;
 
 /// <summary>Выпуск программы на GitHub: версия из тега (v1.2.3) и страница релиза.</summary>
-public sealed record AppRelease(Version Version, string Tag, string PageUrl);
+public sealed record AppRelease(Version Version, string PageUrl, UpdateAsset? Asset);
+
+public sealed record UpdateAsset(Uri Url, string Sha256, long Size);
 
 /// <summary>Проверка новой версии ADB Manager по GitHub Releases (последний стабильный выпуск).</summary>
 public static class UpdateChecker
@@ -32,7 +35,36 @@ public static class UpdateChecker
         if (!Version.TryParse(tag.TrimStart('v', 'V'), out var version)) return null;
         var page = root.TryGetProperty("html_url", out var u) && u.GetString() is { } url
                    && url.StartsWith(ReleasesPage, StringComparison.Ordinal) ? url : ReleasesPage;
-        return new AppRelease(Normalize(version), tag, page);
+        version = Normalize(version);
+        return new AppRelease(version, page, FindAsset(root, tag, version));
+    }
+
+    private static UpdateAsset? FindAsset(JsonElement root, string tag, Version version)
+    {
+        var architecture = RuntimeInformation.ProcessArchitecture switch
+        {
+            Architecture.X64 => "x64",
+            Architecture.Arm64 => "arm64",
+            _ => null
+        };
+        if (architecture is null || tag != $"v{version}" || !root.TryGetProperty("assets", out var assets))
+            return null;
+
+        var name = $"AdbManager-{version}-win-{architecture}.zip";
+        foreach (var asset in assets.EnumerateArray())
+        {
+            if (asset.GetProperty("name").GetString() != name || asset.GetProperty("state").GetString() != "uploaded"
+                || !asset.TryGetProperty("digest", out var digestValue) || digestValue.GetString() is not { } digest
+                || !digest.StartsWith("sha256:", StringComparison.Ordinal) || digest.Length != 71
+                || !digest[7..].All(Uri.IsHexDigit) || !asset.GetProperty("size").TryGetInt64(out var size)
+                || size <= 0)
+                continue;
+
+            var url = $"{ReleasesPage}/download/{tag}/{name}";
+            if (asset.GetProperty("browser_download_url").GetString() == url)
+                return new UpdateAsset(new Uri(url), digest[7..], size);
+        }
+        return null;
     }
 
     // 1.5 и 1.5.0.0 — одна версия: сравниваем по трём числам.

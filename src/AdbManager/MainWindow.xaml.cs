@@ -44,6 +44,8 @@ public sealed partial class MainWindow : Window
         _adb.Log += msg => DispatcherQueue.TryEnqueue(() => AppendLog(msg));
 
         AppTitleVersion.Text = UpdateChecker.CurrentVersion.ToString();
+        AutoDownloadUpdatesButton.IsChecked = _settings.AutoDownloadUpdates;
+        AutoDownloadUpdatesButton.IsEnabled = AppUpdater.CanInstall;
         ConnectAddressBox.Text = _settings.LastConnectAddress ?? "";
         if (Enum.TryParse<SortColumn>(_settings.SortColumn, out var sortColumn)) _sortColumn = sortColumn;
         _sortDescending = _settings.SortDescending;
@@ -60,13 +62,18 @@ public sealed partial class MainWindow : Window
 
         RootGrid.Loaded += async (_, _) =>
         {
-            _ = CheckForUpdatesAsync(manual: false);
+            if (Environment.GetCommandLineArgs().Contains("--update-failed"))
+                ShowStatus(InfoBarSeverity.Error, Res.Get("UpdateInstallFailed"), "");
+            else
+                _ = CheckForUpdatesAsync(manual: false);
             await InitializeAdbAsync();
         };
         Closed += (_, _) =>
         {
             _devicePollTimer.Stop();
             _metadataCts?.Cancel();
+            _updateCancellation.Cancel();
+            _preparedUpdate?.Dispose();
         };
         InitializeMcp();
     }
@@ -1897,6 +1904,10 @@ public sealed partial class MainWindow : Window
     // ----- Обновления -----
 
     private AppRelease? _latestRelease;
+    private readonly CancellationTokenSource _updateCancellation = new();
+    private AppUpdater? _preparedUpdate;
+    private bool _checkingUpdate;
+    private bool _downloadingUpdate;
 
     /// <summary>
     /// Новая версия на GitHub. При запуске — молча (нет сети — ничего не показываем) и без версии,
@@ -1904,16 +1915,28 @@ public sealed partial class MainWindow : Window
     /// </summary>
     private async Task CheckForUpdatesAsync(bool manual)
     {
+        if (_checkingUpdate || _downloadingUpdate) return;
+        if (_preparedUpdate is not null)
+        {
+            UpdateBar.IsOpen = true;
+            return;
+        }
+
+        _checkingUpdate = true;
         AppRelease? release;
         try
         {
-            release = await UpdateChecker.GetLatestAsync();
+            release = await UpdateChecker.GetLatestAsync(_updateCancellation.Token);
         }
         catch (Exception ex)
         {
-            if (manual) ShowStatus(InfoBarSeverity.Error, Res.Get("UpdateCheckFailed"), ex.Message);
+            if (manual && !_updateCancellation.IsCancellationRequested)
+                ShowStatus(InfoBarSeverity.Error, Res.Get("UpdateCheckFailed"), ex.Message);
             return;
         }
+        finally { _checkingUpdate = false; }
+
+        if (_updateCancellation.IsCancellationRequested) return;
 
         if (release is null || release.Version <= UpdateChecker.CurrentVersion)
         {
@@ -1927,10 +1950,81 @@ public sealed partial class MainWindow : Window
         _latestRelease = release;
         UpdateBar.Title = Res.Format("UpdateAvailableFormat", release.Version);
         UpdateBar.Message = Res.Format("UpdateAvailableMessageFormat", UpdateChecker.CurrentVersion);
+        UpdateInstallButton.Content = Res.Get("UpdateInstall");
+        UpdateInstallButton.Visibility = AppUpdater.CanInstall && release.Asset is not null
+            ? Visibility.Visible : Visibility.Collapsed;
         UpdateBar.IsOpen = true;
+        if (_settings.AutoDownloadUpdates && UpdateInstallButton.Visibility == Visibility.Visible)
+            await PrepareUpdateAsync();
     }
 
     private async void CheckUpdates_Click(object sender, RoutedEventArgs e) => await CheckForUpdatesAsync(manual: true);
+
+    private async void AutoDownloadUpdates_Click(object sender, RoutedEventArgs e)
+    {
+        _settings.AutoDownloadUpdates = AutoDownloadUpdatesButton.IsChecked == true;
+        _settings.Save();
+        if (_settings.AutoDownloadUpdates) await CheckForUpdatesAsync(manual: true);
+    }
+
+    private async Task PrepareUpdateAsync()
+    {
+        if (_latestRelease?.Asset is not { } asset || _downloadingUpdate) return;
+        _downloadingUpdate = true;
+        UpdateInstallButton.IsEnabled = false;
+        UpdateBar.IsClosable = false;
+        UpdateBar.Message = Res.Get("UpdateDownloading");
+        try
+        {
+            var prepared = await AppUpdater.PrepareAsync(asset, _updateCancellation.Token);
+            if (_updateCancellation.IsCancellationRequested)
+            {
+                prepared.Dispose();
+                return;
+            }
+            _preparedUpdate = prepared;
+            UpdateBar.Message = Res.Get("UpdateReady");
+            UpdateInstallButton.Content = Res.Get("UpdateRestart");
+        }
+        catch (Exception ex)
+        {
+            if (!_updateCancellation.IsCancellationRequested)
+            {
+                UpdateBar.Message = Res.Get("UpdateInstallFailed");
+                ShowStatus(InfoBarSeverity.Error, Res.Get("UpdateInstallFailed"), ex.Message);
+            }
+        }
+        finally
+        {
+            _downloadingUpdate = false;
+            if (!_updateCancellation.IsCancellationRequested)
+            {
+                UpdateInstallButton.IsEnabled = true;
+                UpdateBar.IsClosable = true;
+            }
+        }
+    }
+
+    private async void UpdateInstall_Click(object sender, RoutedEventArgs e)
+    {
+        if (_preparedUpdate is null)
+        {
+            await PrepareUpdateAsync();
+            return;
+        }
+        if (_busyCount > 0 || _mcpLock.CurrentCount == 0)
+        {
+            ShowStatus(InfoBarSeverity.Informational, Res.Get("UpdateWaitForOperation"), "");
+            return;
+        }
+        try { _preparedUpdate.Restart(); }
+        catch (Exception ex)
+        {
+            ShowStatus(InfoBarSeverity.Error, Res.Get("UpdateInstallFailed"), ex.Message);
+            return;
+        }
+        Close();
+    }
 
     private async void UpdateDownload_Click(object sender, RoutedEventArgs e) =>
         await Windows.System.Launcher.LaunchUriAsync(new Uri(_latestRelease?.PageUrl ?? UpdateChecker.ReleasesPage));

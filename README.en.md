@@ -72,6 +72,7 @@ The interface is available in English and Russian.
 
 **Other**
 - “… → About” shows the version (also in the title bar) and links to the website, source code, changelog and licenses; “Check for updates” compares it with the latest GitHub release.
+- **In-app updates (since 1.17.0)** — the app checks GitHub Releases at startup. Use “… → Download updates automatically” to enable background downloads. For x64 and ARM64 ZIP builds, the app verifies the archive’s SHA-256 and applies the update when you select “Install and restart”.
 
 **adb**
 - Finds `adb.exe` in `PATH`, `ANDROID_HOME`, the Android SDK; otherwise downloads the official platform-tools from Google (with SHA-256-verified mirrors as a fallback).

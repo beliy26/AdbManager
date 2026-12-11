@@ -15,6 +15,7 @@ public sealed class Settings
 
     /// <summary>Версия, уведомление о которой закрыли, — о ней больше не напоминаем.</summary>
     public string? SkippedUpdateVersion { get; set; }
+    public bool AutoDownloadUpdates { get; set; }
 
     /// <summary>MCP-сервер для агентов включён — запускается вместе с окном.</summary>
     public bool McpEnabled { get; set; }
