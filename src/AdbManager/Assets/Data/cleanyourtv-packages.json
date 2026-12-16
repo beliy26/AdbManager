@@ -1,6 +1,6 @@
 {
  "source": "https://github.com/Gathin23/cleanyourtv (MIT), examples/*/debloat.txt",
- "commit": "e63c72080a417a129c555c1c275c7c733bf718ac",
+ "commit": "30b33f18004ff56db85a6c015cdfa75e6cf711fd",
  "platforms": [],
  "packages": [
   {
@@ -134,7 +134,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Haier auto-install stub",
-   "models": 3
+   "models": 4
   },
   {
    "id": "android.autoinstalls.config.hisense",
@@ -1688,7 +1688,7 @@
    "platform": "any",
    "action": "disable",
    "title": "Privacy Sandbox ad services",
-   "models": 100
+   "models": 101
   },
   {
    "id": "com.android.backupconfirm",
@@ -1891,7 +1891,7 @@
    "platform": "any",
    "action": "ask",
    "title": "federated learning for the above",
-   "models": 89
+   "models": 90
   },
   {
    "id": "com.android.gallery3d",
@@ -2038,7 +2038,7 @@
    "platform": "any",
    "action": "disable",
    "title": "on-device ad personalisation",
-   "models": 92
+   "models": 93
   },
   {
    "id": "com.android.onetimeinitializer",
@@ -2199,7 +2199,7 @@
    "platform": "any",
    "action": "disable",
    "title": "feedback consent prompt",
-   "models": 115
+   "models": 116
   },
   {
    "id": "com.android.uwb.resources",
@@ -3186,7 +3186,7 @@
    "platform": "any",
    "action": "ask",
    "title": "boot receiver: re-enabled disabled apps at every boot until this was off",
-   "models": 3
+   "models": 4
   },
   {
    "id": "com.cvte.industries",
@@ -4131,7 +4131,7 @@
    "platform": "any",
    "action": "ask",
    "title": "ambient screensaver",
-   "models": 113
+   "models": 114
   },
   {
    "id": "com.google.android.backuptransport",
@@ -4180,7 +4180,7 @@
    "platform": "any",
    "action": "disable",
    "title": "Market Feedback Agent",
-   "models": 412
+   "models": 413
   },
   {
    "id": "com.google.android.googlequicksearchbox",
@@ -4292,7 +4292,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Play Games",
-   "models": 320
+   "models": 321
   },
   {
    "id": "com.google.android.printservice.recommendation",
@@ -4327,7 +4327,7 @@
    "platform": "any",
    "action": "ask",
    "title": "calendar sync",
-   "models": 176
+   "models": 177
   },
   {
    "id": "com.google.android.syncadapters.contacts",
@@ -4432,7 +4432,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Play Movies & TV",
-   "models": 211
+   "models": 212
   },
   {
    "id": "com.google.android.voicesearch",
@@ -4502,14 +4502,14 @@
    "platform": "any",
    "action": "disable",
    "title": "Haier promo content app",
-   "models": 8
+   "models": 9
   },
   {
    "id": "com.haier.apps.evoSmart",
    "platform": "any",
    "action": "disable",
    "title": "store / partner promo",
-   "models": 3
+   "models": 4
   },
   {
    "id": "com.haier.emanual",
@@ -4524,6 +4524,13 @@
    "action": "ask",
    "title": "e-manual",
    "models": 3
+  },
+  {
+   "id": "com.haier.gamingbar",
+   "platform": "any",
+   "action": "ask",
+   "title": "Gaming Bar overlay and its global key receivers; process still started at boot",
+   "models": 1
   },
   {
    "id": "com.haier.haiertv.ims",
@@ -4656,7 +4663,7 @@
    "platform": "any",
    "action": "ask",
    "title": "\"TV housekeeper\" cleaner",
-   "models": 9
+   "models": 10
   },
   {
    "id": "com.haier.uhome.messageboard",
@@ -4705,7 +4712,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Haier smart-device service",
-   "models": 10
+   "models": 11
   },
   {
    "id": "com.haystack.android",
@@ -6868,7 +6875,7 @@
    "platform": "any",
    "action": "ask",
    "title": "disclaimer screen used only by first-run setup",
-   "models": 61
+   "models": 62
   },
   {
    "id": "com.mstar.netflixobserver",
@@ -11852,7 +11859,7 @@
    "platform": "any",
    "action": "disable",
    "title": "retail demo mode",
-   "models": 96
+   "models": 97
   },
   {
    "id": "fusion.android.tv.demo2",
@@ -12916,7 +12923,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Haier Evo (Russia): Yandex Ads, AppMetrica, Firebase push, claims HOME; re-enabled at every boot",
-   "models": 2
+   "models": 3
   },
   {
    "id": "ru.iptvremote.android.iptv",
@@ -13175,7 +13182,7 @@
    "platform": "any",
    "action": "disable",
    "title": "automatic content recognition",
-   "models": 38
+   "models": 39
   },
   {
    "id": "tv.anoki.acr.controller",
