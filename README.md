@@ -159,10 +159,12 @@ Android не разрешает adb менять состояние `DISABLED_UN
 
 | Проект | Лицензия | Что взято |
 |---|---|---|
-| [by-sonic/chistytv](https://github.com/by-sonic/chistytv) — ЧистыйТВ | MIT | База пакетов (`Assets/Data/chistytv-packages.json`), правила защиты критичных пакетов, идеи бэкапа с откатом, поиска устройств в сети, частного DNS с проверкой интернета, журнала на ТВ, очистки кэша перед установкой и запасных источников adb |
+| [by-sonic/chistytv](https://github.com/by-sonic/chistytv) — ЧистыйТВ | MIT | База пакетов (`Assets/Data/chistytv-packages.json`), правила защиты критичных пакетов, идеи бэкапа с откатом, поиска устройств в сети, частного DNS с проверкой интернета, журнала на ТВ, очистки кэша перед установкой, запасных источников adb, установки клавиатур и проверки сертификатов APK |
 | [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) — CleanYourTV | MIT | Списки отключения (`Assets/Data/cleanyourtv-packages.json`), защита главного экрана и входов ТВ, проверка после обновления прошивки, каталог аудита приватности |
 | [spocky/miproja1](https://github.com/spocky/miproja1) — Projectivy Launcher | — | Не входит в приложение: последняя версия APK скачивается с GitHub Releases автора по запросу пользователя |
 | [leanbitlab-org/LtvLauncher](https://github.com/leanbitlab-org/LtvLauncher) — LTvLauncher | GPL-3.0 | Не входит в приложение: последняя версия APK скачивается с GitHub Releases автора по запросу пользователя |
+| [yuliskov/LeanKeyboard](https://github.com/yuliskov/LeanKeyboard) — LeanKey | MIT | Клавиатура для Android TV, APK скачивается с GitHub Releases автора по запросу пользователя |
+| [Google Gboard](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin) | — | Клавиатура Google, устанавливается из APK, выбранного пользователем |
 | [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) | Google | `adb.exe`; если не найден, скачивается с dl.google.com |
 | [Windows App SDK / WinUI 3](https://github.com/microsoft/WindowsAppSDK) | MIT | Интерфейс |
 

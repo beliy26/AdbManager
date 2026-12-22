@@ -6,6 +6,11 @@ GPL-3.0) в приложение не входят: по запросу поль
 
 CleanYourTV Launcher 3.6 (MIT, данные о лицензиях в [репозитории ЧистыйТВ](https://github.com/by-sonic/chistytv/tree/android-v1.0.10/data/licenses/CleanYourTV)) скачивается из выпуска ЧистыйТВ по запросу пользователя.
 
+LeanKey ([LeanKeyboard](https://github.com/yuliskov/LeanKeyboard), [MIT](https://github.com/yuliskov/LeanKeyboard/blob/master/LICENSE)) скачивается с GitHub Releases автора по запросу пользователя.
+[Gboard](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin) (Google LLC) устанавливается из APK, выбранного пользователем.
+Установка клавиатур, возврат прежней клавиатуры и проверка сертификатов основаны на ЧистыйТВ 1.0.12
+(коммит `3dca70b9bb31db70ce0706e8307e57c576144606`).
+
 ## ЧистыйТВ — база пакетов и правила защиты
 
 Файл `Assets/Data/chistytv-packages.json` и список защищённых пакетов в `Services/PackageAdvisor.cs`

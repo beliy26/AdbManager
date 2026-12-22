@@ -95,3 +95,4 @@ calls per app. Results are cached in `%LOCALAPPDATA%\AdbManager\icons`. More det
 [MIT](LICENSE). Package databases from [ChistyTV](https://github.com/by-sonic/chistytv) and
 [CleanYourTV](https://github.com/Gathin23/cleanyourtv) (both MIT); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 Launchers are not bundled — they are downloaded from their authors' GitHub releases on request.
+TV keyboard installation and APK certificate checks are based on ChistyTV. [LeanKey (LeanKeyboard)](https://github.com/yuliskov/LeanKeyboard) (MIT) is downloaded from its author's GitHub releases on request. [Gboard](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin) is provided by Google and installed from an APK selected by the user.
