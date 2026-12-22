@@ -1614,6 +1614,9 @@
   <data name="UnknownError" xml:space="preserve">
     <value>неизвестная ошибка</value>
   </data>
+  <data name="PackageStateReadFailed" xml:space="preserve">
+    <value>Не удалось полностью прочитать состояние пакетов. Проверьте подключение устройства и повторите попытку. {0}</value>
+  </data>
   <data name="Unused" xml:space="preserve">
     <value>Не используется</value>
   </data>

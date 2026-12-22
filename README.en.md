@@ -49,19 +49,19 @@ The interface is available in English and Russian.
 - Check boxes and bulk actions; **selection presets** with export and import; save APKs to the PC; copy the app list as a prompt for an LLM.
 
 **Ad and telemetry removal**
-- **Advice column** — “Can be disabled”, “Optional”, “Keep”, “Protected”. The advice draws on [ChistyTV](https://github.com/by-sonic/chistytv), our phone bloatware list, and [CleanYourTV](https://github.com/Gathin23/cleanyourtv), which contributes 1,928 packages from 549 TV and streaming-device lists.
+- **Advice column** — “Can be disabled”, “Optional”, “Keep”, “Protected”. The advice draws on [ChistyTV](https://github.com/by-sonic/chistytv), our phone bloatware list, and [CleanYourTV](https://github.com/Gathin23/cleanyourtv), which contributes 1,929 packages from 552 TV and streaming-device lists.
 - **Protection**: critical system packages, the only home screen and TV inputs (HDMI/AV/tuner) can't be frozen or removed. **Expert mode** lifts the protection after a warning.
 - **Privacy audit** — the system voice assistant, apps that used the microphone, known ACR and telemetry.
 - **Private DNS** — AdGuard, AdGuard Family or a custom server; if DNS-over-TLS is blocked by the provider, the previous DNS is restored automatically. The check asks for a fresh name (not from the device cache) and, on Android 10+, Android's own network validation.
 
 **Backup and undo**
-- Packages, `getprop` and system settings are saved before the first change; every action goes to a journal.
+- Packages, `getprop` and system settings are saved before the first change; every action goes to a journal. Freezing is recorded before the adb command, including in the journal on the TV, so it can be undone even if the connection drops.
 - “Undo changes” reverts freezing, removal of system apps, DNS and home screen changes, then verifies that the apps were really enabled; what was not stays in the journal for another try. On TVs the list of frozen packages is mirrored to the device in ChistyTV's format, so it can be undone from another PC too.
 - “Check after a firmware update” finds what the update brought back.
 
 **For TVs**
 - **TV launcher** — install [Projectivy Launcher](https://github.com/spocky/miproja1), [LTvLauncher](https://github.com/leanbitlab-org/LtvLauncher), or [CleanYourTV Launcher 3.6](https://github.com/by-sonic/chistytv/releases/tag/android-v1.0.10) (Android TV 8 or later, with SHA-256 verification) and make it the home screen. Undo can return the Home button to the stock launcher even when the change is missing from the local journal.
-- **TV keyboard** — use “Install keyboard…” to download [LeanKey](https://github.com/yuliskov/LeanKeyboard/releases) from GitHub or select a standalone Gboard APK. The install dialog lets you make it the default keyboard. Undo can restore the previous keyboard.
+- **TV keyboard** — use “Install keyboard…” to download [LeanKey](https://github.com/yuliskov/LeanKeyboard/releases) from GitHub or select a standalone Gboard APK. The app checks publisher certificates across all signing schemes present in the APK. The install dialog lets you make it the default keyboard. Undo can restore the previous keyboard.
 - Device screenshot to PNG.
 - **Device status** (“… → Device status…”): model, Android version and security patch, chipset and screen; CPU load, core frequencies and the busiest processes; RAM, free space, battery and temperatures. Can refresh automatically every 3 seconds.
 

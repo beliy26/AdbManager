@@ -13,6 +13,8 @@ CleanYourTV Launcher 3.6 (MIT, данные о лицензиях в [репоз
 (коммит `622a03c8dbc96d3dfde324510f37e45ce277f625`). Источники данных базы перечислены в
 [docs/SOURCES.md](https://github.com/by-sonic/chistytv/blob/main/docs/SOURCES.md) проекта.
 Восстановление штатного главного экрана и исключение рекламных сервисов из поиска лаунчеров основаны на изменениях ЧистыйТВ 0.2.10–0.2.12.
+Запись журнала до заморозки и сверка сертификатов по схемам подписи основаны на ЧистыйТВ 0.2.14
+(коммит `28fea87d02e253e4b37b42f794ba1a8b3a97c4e4`).
 
 ```
 MIT License
@@ -44,7 +46,7 @@ SOFTWARE.
 
 Файл `Assets/Data/cleanyourtv-packages.json` собран скриптом `tools/import-cleanyourtv.py` из списков
 `examples/*/debloat.txt` проекта [CleanYourTV](https://github.com/Gathin23/cleanyourtv)
-(коммит `30b33f18004ff56db85a6c015cdfa75e6cf711fd`). Оттуда же — правила защиты главного экрана, системных пакетов (`CORE_RE`) и
+(коммит `2e51b2920d3c1162cdc1cbbcb760ff745a34e29a`). Оттуда же — правила защиты главного экрана, системных пакетов (`CORE_RE`) и
 входов HDMI/AV (`tools/disable.sh`), проверка после обновления прошивки (`tools/check.py`) и каталог
 пакетов аудита приватности (`tools/privacy.py`), переписанные на C#.
 

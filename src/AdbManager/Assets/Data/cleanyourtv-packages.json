@@ -1,6 +1,6 @@
 {
  "source": "https://github.com/Gathin23/cleanyourtv (MIT), examples/*/debloat.txt",
- "commit": "30b33f18004ff56db85a6c015cdfa75e6cf711fd",
+ "commit": "2e51b2920d3c1162cdc1cbbcb760ff745a34e29a",
  "platforms": [],
  "packages": [
   {
@@ -106,6 +106,13 @@
    "platform": "any",
    "action": "ask",
    "title": "Play Auto Install config: partner apps pushed through Play",
+   "models": 1
+  },
+  {
+   "id": "android.autoinstalls.config.dt.cz.sk.hy44g",
+   "platform": "any",
+   "action": "ask",
+   "title": "android.autoinstalls.config.dt.cz.sk.hy44g",
    "models": 1
   },
   {
@@ -1849,7 +1856,7 @@
    "platform": "any",
    "action": "ask",
    "title": "stock \"colors\" screensaver",
-   "models": 44
+   "models": 45
   },
   {
    "id": "com.android.dreams.phototable",
@@ -1919,7 +1926,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Passpoint hotspot sign-in",
-   "models": 22
+   "models": 23
   },
   {
    "id": "com.android.hotwordenrollment.okgoogle",
@@ -1968,7 +1975,7 @@
    "platform": "any",
    "action": "ask",
    "title": "enterprise work-profile provisioning",
-   "models": 10
+   "models": 11
   },
   {
    "id": "com.android.media.tools",
@@ -2171,7 +2178,7 @@
    "platform": "any",
    "action": "ask",
    "title": "com.android.statementservice",
-   "models": 1
+   "models": 2
   },
   {
    "id": "com.android.tcl.messagebox",
@@ -2234,7 +2241,7 @@
    "platform": "any",
    "action": "ask",
    "title": "wallpaper backup agent",
-   "models": 43
+   "models": 44
   },
   {
    "id": "com.android.wallpapercropper",
@@ -3675,8 +3682,8 @@
    "id": "com.electronic.manual",
    "platform": "any",
    "action": "ask",
-   "title": "on-TV e-manual",
-   "models": 8
+   "title": "on-screen user manual",
+   "models": 9
   },
   {
    "id": "com.eltelon.zapping",
@@ -4180,7 +4187,7 @@
    "platform": "any",
    "action": "disable",
    "title": "Market Feedback Agent",
-   "models": 413
+   "models": 414
   },
   {
    "id": "com.google.android.googlequicksearchbox",
@@ -4278,14 +4285,14 @@
    "platform": "any",
    "action": "ask",
    "title": "one-time setup leftovers",
-   "models": 93
+   "models": 94
   },
   {
    "id": "com.google.android.partnersetup",
    "platform": "any",
    "action": "ask",
    "title": "partner-app attribution",
-   "models": 214
+   "models": 215
   },
   {
    "id": "com.google.android.play.games",
@@ -4327,7 +4334,7 @@
    "platform": "any",
    "action": "ask",
    "title": "calendar sync",
-   "models": 177
+   "models": 178
   },
   {
    "id": "com.google.android.syncadapters.contacts",
@@ -4411,7 +4418,7 @@
    "platform": "any",
    "action": "disable",
    "title": "recommendation rows for the stock launcher",
-   "models": 205
+   "models": 206
   },
   {
    "id": "com.google.android.tvsetup.partnercustomizer",
@@ -6209,15 +6216,15 @@
    "id": "com.ktc.serialport",
    "platform": "any",
    "action": "ask",
-   "title": "KTCAutoTest serial console, runs from boot",
-   "models": 3
+   "title": "KTC serial-port helper for the factory menu",
+   "models": 4
   },
   {
    "id": "com.ktc.tv.factory",
    "platform": "any",
    "action": "ask",
-   "title": "KtcFactoryKeyService, runs from boot",
-   "models": 3
+   "title": "KTC factory app",
+   "models": 4
   },
   {
    "id": "com.ktcp.tvvideo",
@@ -6511,7 +6518,7 @@
    "platform": "any",
    "action": "disable",
    "title": "retail demo mode",
-   "models": 9
+   "models": 10
   },
   {
    "id": "com.mediatek.tv.systemupdater",
@@ -7862,7 +7869,7 @@
    "platform": "any",
    "action": "ask",
    "title": "Skyworth partner customization & home channels (second unit)",
-   "models": 3
+   "models": 4
   },
   {
    "id": "com.sdt.deviceinfo",
@@ -9591,7 +9598,7 @@
    "platform": "any",
    "action": "disable",
    "title": "retail demo stickers",
-   "models": 85
+   "models": 86
   },
   {
    "id": "com.tcl.eva",
@@ -9605,7 +9612,7 @@
    "platform": "any",
    "action": "disable",
    "title": "store demo",
-   "models": 27
+   "models": 28
   },
   {
    "id": "com.tcl.externaldevice.update",
@@ -9710,7 +9717,7 @@
    "platform": "any",
    "action": "disable",
    "title": "log capture and upload",
-   "models": 42
+   "models": 43
   },
   {
    "id": "com.tcl.m",
@@ -12173,8 +12180,8 @@
    "id": "ktc.factorymenu.ui",
    "platform": "any",
    "action": "ask",
-   "title": "ktc.factorymenu.ui",
-   "models": 2
+   "title": "KTC factory menu",
+   "models": 3
   },
   {
    "id": "limehd.ru.ctv",
@@ -12216,7 +12223,7 @@
    "platform": "any",
    "action": "ask",
    "title": "factory menu: disabled, never launched",
-   "models": 16
+   "models": 17
   },
   {
    "id": "mitv.service",
@@ -13182,7 +13189,7 @@
    "platform": "any",
    "action": "disable",
    "title": "automatic content recognition",
-   "models": 39
+   "models": 40
   },
   {
    "id": "tv.anoki.acr.controller",

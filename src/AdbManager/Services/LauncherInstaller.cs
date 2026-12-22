@@ -61,7 +61,7 @@ public sealed class TvLauncher
     /// </summary>
     private void VerifyCertificate(string path)
     {
-        if (_cert is null || ApkSignature.CertHashes(path).Contains(_cert)) return;
+        if (_cert is null || ApkSignature.HasTrustedSigner(path, _cert)) return;
         File.Delete(path);
         throw new InvalidDataException(Res.Format("ApkWrongSignerFormat", Name));
     }

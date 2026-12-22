@@ -333,10 +333,13 @@ public sealed class AdbService
     public async Task<Dictionary<string, PackageState>> GetDisabledStatesAsync(string serial)
     {
         const string script =
-            "for p in $(pm list packages -d | cut -d: -f2); do " +
+            "packages=$(pm list packages -d) || exit 1; " +
+            "for p in $(printf '%s\\n' \"$packages\" | cut -d: -f2); do " +
             "s=$(dumpsys package $p 2>/dev/null | grep -m1 -E 'User 0: .*enabled=' | grep -o ' enabled=[0-9]'); " +
-            "echo \"$p$s\"; done";
+            "echo \"$p$s\"; done; echo @@packages-end";
         var r = await RunAsync(["-s", serial, "shell", script]);
+        if (!r.Success || !r.Output.TrimEnd().EndsWith("@@packages-end", StringComparison.Ordinal))
+            throw new IOException(Res.Format("PackageStateReadFailed", r.Text));
 
         var result = new Dictionary<string, PackageState>();
         foreach (var raw in r.Output.Split('\n'))
@@ -346,6 +349,7 @@ public sealed class AdbService
 
             var idx = line.IndexOf(" enabled=", StringComparison.Ordinal);
             var name = idx < 0 ? line : line[..idx];
+            if (name == "@@packages-end") continue;
             var code = idx < 0 ? -1 : line[^1] - '0';
             // 4 = DISABLED_UNTIL_USED; 2 (DISABLED) / 3 (DISABLED_USER) — заморожено.
             result[name] = code == 4 ? PackageState.Unused : PackageState.Frozen;
@@ -645,11 +649,12 @@ public sealed class AdbService
     /// </summary>
     public async Task<HashSet<string>> GetInstalledNamesAsync(string serial, bool includeUninstalled = false)
     {
-        string[] args = includeUninstalled
-            ? ["-s", serial, "shell", "pm", "list", "packages", "-u"]
-            : ["-s", serial, "shell", "pm", "list", "packages"];
-        var r = await RunAsync(args, quiet: true);
-        return ParsePackages(r.Output, isSystem: false).Select(p => p.Name).ToHashSet();
+        var command = includeUninstalled ? "pm list packages -u" : "pm list packages";
+        var r = await RunAsync(["-s", serial, "shell", command + " && echo @@packages-end"], quiet: true);
+        var names = ParsePackages(r.Output, isSystem: false).Select(p => p.Name).ToHashSet();
+        if (!r.Success || !r.Output.TrimEnd().EndsWith("@@packages-end", StringComparison.Ordinal) || names.Count == 0)
+            throw new IOException(Res.Format("PackageStateReadFailed", r.Text));
+        return names;
     }
 
     /// <summary>
@@ -822,7 +827,8 @@ public sealed class AdbService
         if (names.Count == 0) return;
         var dir = TvJournalPath[..TvJournalPath.LastIndexOf('/')];
         await RunAsync(["-s", serial, "shell",
-            $"mkdir -p {dir} && " + string.Join(" && ", names.Select(n => $"echo {n} >> {TvJournalPath}"))], quiet: true);
+            $"mkdir -p {dir} && touch {TvJournalPath} && " + string.Join(" && ", names.Select(n =>
+                $"(grep -Fqx '{n}' {TvJournalPath} || echo '{n}' >> {TvJournalPath})"))]);
     }
 
     public async Task RemoveFromTvJournalAsync(string serial, IEnumerable<string> packages)

@@ -7,8 +7,8 @@ using AdbManager.Apk;
 namespace AdbManager.Services;
 
 /// <summary>
-/// Кем подписан APK (ЧистыйТВ 1.0.12): сертификаты из блока подписи v2/v3 и из META-INF (v1).
-/// Сверяем сертификат с закреплённым, саму подпись проверяет Android при установке.
+/// Кем подписан APK: сертификаты подписавших из схем v2/v3/v3.1 и META-INF (v1).
+/// Сверяем издателя во всех присутствующих схемах (ЧистыйТВ 0.2.14), саму подпись проверяет Android.
 /// </summary>
 public static class ApkSignature
 {
@@ -24,9 +24,9 @@ public static class ApkSignature
 
     public const string GboardPackage = "com.google.android.inputmethod.latin";
 
-    /// <summary>SHA-256 сертификатов APK (v2/v3 и v1).</summary>
-    public static HashSet<string> CertHashes(string path) =>
-        Certificates(path).Select(c => Hex(SHA256.HashData(c))).ToHashSet();
+    /// <summary>Закреплённый сертификат должен принадлежать подписавшим во всех схемах APK.</summary>
+    public static bool HasTrustedSigner(string path, string sha256) =>
+        HasTrustedSigners(path, c => Hex(SHA256.HashData(c)) == sha256);
 
     /// <summary>
     /// Gboard человек скачивает сам, поэтому проверяем до установки: обычный APK (не сборка из нескольких файлов),
@@ -51,7 +51,7 @@ public static class ApkSignature
             return Res.Format("GboardNotApkFormat", name);
         }
 
-        var signed = Certificates(path).Any(c => GoogleSha256.Contains(Hex(SHA256.HashData(c))) || GoogleSha1.Contains(Hex(SHA1.HashData(c))));
+        var signed = HasTrustedSigners(path, c => GoogleSha256.Contains(Hex(SHA256.HashData(c))) || GoogleSha1.Contains(Hex(SHA1.HashData(c))));
         return signed ? null : Res.Format("GboardNotGoogleFormat", name);
     }
 
@@ -73,23 +73,20 @@ public static class ApkSignature
 
     private static string Hex(byte[] hash) => Convert.ToHexString(hash).ToLowerInvariant();
 
-    /// <summary>Сертификаты (DER) из блока подписи v2/v3 и из META-INF/*.RSA|DSA|EC (у части сборок Google нет v2/v3).</summary>
-    public static List<byte[]> Certificates(string path)
+    private static bool HasTrustedSigners(string path, Func<byte[], bool> isTrusted)
     {
-        var result = new List<byte[]>();
         try
         {
+            var schemes = new List<List<byte[]>>();
             using var f = File.OpenRead(path);
-            ReadSigningBlock(f, result);
-        }
-        catch (Exception ex) when (ex is IOException or ArgumentException or IndexOutOfRangeException or EndOfStreamException) { }
-
-        try
-        {
+            ReadSigningBlock(f, schemes);
+            // Старые версии Android могут проверить v1 даже при наличии блока v2/v3.
             using var zip = ZipFile.OpenRead(path);
+            var v1 = new List<byte[]>();
             foreach (var e in zip.Entries.Where(e => System.Text.RegularExpressions.Regex.IsMatch(e.FullName, @"^META-INF/[^/]+\.(RSA|DSA|EC)$",
                          System.Text.RegularExpressions.RegexOptions.IgnoreCase)))
             {
+                if (e.Length is <= 0 or > 16 * 1024 * 1024) return false;
                 using var ms = new MemoryStream();
                 using (var s = e.Open()) s.CopyTo(ms);
                 // PKCS#7 из META-INF: X509CertificateLoader его не читает, остаётся Import.
@@ -97,11 +94,16 @@ public static class ApkSignature
                 var certs = new X509Certificate2Collection();
                 certs.Import(ms.ToArray());
 #pragma warning restore SYSLIB0057
-                result.AddRange(certs.Select(c => c.RawData));
+                if (certs.Count == 0) return false;
+                v1.AddRange(certs.Select(c => c.RawData));
             }
+            if (v1.Count > 0) schemes.Add(v1);
+            return schemes.Count > 0 && schemes.All(certs => certs.Count > 0 && certs.All(isTrusted));
         }
-        catch (Exception ex) when (ex is IOException or InvalidDataException or CryptographicException) { }
-        return result;
+        catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException or IndexOutOfRangeException or CryptographicException)
+        {
+            return false;
+        }
     }
 
     private const uint V2 = 0x7109871a;
@@ -116,47 +118,58 @@ public static class ApkSignature
     }
 
     // Читаем только хвост файла и сам блок подписи.
-    private static void ReadSigningBlock(Stream f, List<byte[]> result)
+    private static void ReadSigningBlock(Stream f, List<List<byte[]>> schemes)
     {
         var tailSize = (int)Math.Min(f.Length, 65557);
         var tail = ReadAt(f, f.Length - tailSize, tailSize);
         var eocd = -1;
         for (var i = tailSize - 22; i >= 0; i--)
-            if (BitConverter.ToUInt32(tail, i) == 0x06054b50) { eocd = i; break; }
-        if (eocd < 0) return;
+            if (BitConverter.ToUInt32(tail, i) == 0x06054b50 && i + 22 + BitConverter.ToUInt16(tail, i + 20) == tailSize)
+            { eocd = i; break; }
+        if (eocd < 0) throw new InvalidDataException();
 
         long cd = BitConverter.ToUInt32(tail, eocd + 16);
         if (cd < 24) return;
         var footer = ReadAt(f, cd - 24, 24);
         if (Encoding.ASCII.GetString(footer, 8, 16) != "APK Sig Block 42") return;
         var blockSize = BitConverter.ToInt64(footer, 0);
-        if (blockSize < 24 || blockSize > 16 * 1024 * 1024 || blockSize + 8 > cd) return;
+        if (blockSize < 24 || blockSize > 16 * 1024 * 1024 || blockSize + 8 > cd) throw new InvalidDataException();
         var b = ReadAt(f, cd - blockSize - 8, (int)blockSize + 8);
+        if (BitConverter.ToInt64(b, 0) != blockSize) throw new InvalidDataException();
 
         // Пары «длина (8) | id (4) | значение» между размером блока и подвалом.
         var end = b.Length - 24;
         var pos = 8;
-        while (end - pos >= 12)
+        var seen = new HashSet<uint>();
+        while (pos < end)
         {
+            if (end - pos < 12) throw new InvalidDataException();
             var len = BitConverter.ToInt64(b, pos);
-            if (len < 4 || len > end - pos - 8) break;
+            if (len < 4 || len > end - pos - 8) throw new InvalidDataException();
             var id = BitConverter.ToUInt32(b, pos + 8);
-            if (id is V2 or V3 or 0x1b93ad61) Signers(b.AsSpan(pos + 12, (int)len - 4), result);
+            if (id is V2 or V3 or 0x1b93ad61)
+            {
+                if (!seen.Add(id)) throw new InvalidDataException();
+                schemes.Add(Signers(b.AsSpan(pos + 12, (int)len - 4)));
+            }
             pos += 8 + (int)len;
         }
     }
 
     // signers: последовательность signer → signed data → digests, certificates (каждое — с префиксом длины).
-    private static void Signers(ReadOnlySpan<byte> value, List<byte[]> result)
+    private static List<byte[]> Signers(ReadOnlySpan<byte> value)
     {
-        if (!TryReadField(ref value, out var signers)) return;
-        while (TryReadField(ref signers, out var signer))
+        var result = new List<byte[]>();
+        if (!TryReadField(ref value, out var signers) || !value.IsEmpty) throw new InvalidDataException();
+        while (!signers.IsEmpty)
         {
-            if (TryReadField(ref signer, out var signedData) && TryReadField(ref signedData, out _) &&
-                TryReadField(ref signedData, out var certificates) && TryReadField(ref certificates, out var first) &&
-                !first.IsEmpty)
-                result.Add(first.ToArray());
+            if (!TryReadField(ref signers, out var signer) || !TryReadField(ref signer, out var signedData) ||
+                !TryReadField(ref signedData, out _) || !TryReadField(ref signedData, out var certificates) ||
+                !TryReadField(ref certificates, out var first) || first.IsEmpty)
+                throw new InvalidDataException();
+            result.Add(first.ToArray());
         }
+        return result;
     }
 
     private static bool TryReadField(ref ReadOnlySpan<byte> data, out ReadOnlySpan<byte> field)

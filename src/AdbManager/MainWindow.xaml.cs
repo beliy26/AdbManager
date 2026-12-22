@@ -1781,6 +1781,8 @@ public sealed partial class MainWindow : Window
         await RunBusyAsync(async () =>
         {
             var journal = await GetJournalAsync(device);
+            var isTv = (await GetPropsAsync(device)).Type == DeviceType.Tv;
+            var previous = frozen ? journal.GetRestorable().ToDictionary(j => j.Package) : null;
             if (frozen)
             {
                 ShowStatus(InfoBarSeverity.Informational, Res.Get("BackupTitle"), Res.Get("BackupMessage"));
@@ -1799,14 +1801,22 @@ public sealed partial class MainWindow : Window
                 else
                 {
                     ShowStatus(InfoBarSeverity.Informational, frozen ? Res.Get("Freezing") : Res.Get("Unfreezing"), pkg.DisplayName);
-                    r = await _adb.SetFrozenAsync(device.Serial, pkg.Name, frozen);
+                    r = frozen
+                        ? await FreezeWithJournalAsync(device, journal,
+                            new JournalEntry(DateTime.Now, "freeze", pkg.Name, pkg.DisplayName, pkg.IsSystem),
+                            previous!.GetValueOrDefault(pkg.Name), isTv)
+                        : await _adb.SetFrozenAsync(device.Serial, pkg.Name, frozen: false);
                 }
 
                 if (r.Success)
                 {
                     pkg.State = frozen ? PackageState.Frozen : PackageState.Enabled;
                     changed.Add(pkg);
-                    journal.Add(new JournalEntry(DateTime.Now, frozen ? "freeze" : "enable", pkg.Name, pkg.DisplayName, pkg.IsSystem));
+                    if (!frozen)
+                    {
+                        journal.Add(new JournalEntry(DateTime.Now, "enable", pkg.Name, pkg.DisplayName, pkg.IsSystem));
+                        if (isTv) await _adb.RemoveFromTvJournalAsync(device.Serial, [pkg.Name]);
+                    }
                 }
                 else
                 {
@@ -1817,12 +1827,9 @@ public sealed partial class MainWindow : Window
             UpdatePackagesCountText();
             UpdatePackageButtons();
 
-            var props = await GetPropsAsync(device);
             var hint = "";
-            if (props.Type == DeviceType.Tv && changed.Count > 0)
+            if (isTv && changed.Count > 0)
             {
-                var names = changed.Select(p => p.Name);
-                await (frozen ? _adb.AddToTvJournalAsync(device.Serial, names) : _adb.RemoveFromTvJournalAsync(device.Serial, names));
                 // Рекламные ряды на главном экране рисует сам штатный лаунчер — заморозка рекламных сервисов
                 // их не убирает, и кажется, что ничего не произошло (идея ЧистогоТВ).
                 if (frozen && changed.Any(p => p.Advice is PackageAdvice.Disable or PackageAdvice.Optional) &&
@@ -1838,6 +1845,35 @@ public sealed partial class MainWindow : Window
                     string.Join(Environment.NewLine, errors));
         });
         return new PackagesActionResult(changed, errors);
+    }
+
+    /// <summary>Записываем заморозку до команды: при обрыве связи пакет останется доступен для отката.</summary>
+    private async Task<AdbResult> FreezeWithJournalAsync(DeviceInfo device, ChangeJournal journal,
+        JournalEntry entry, JournalEntry? previous, bool isTv)
+    {
+        journal.Add(entry);
+        if (isTv) await _adb.AddToTvJournalAsync(device.Serial, [entry.Package]);
+
+        var result = await _adb.SetFrozenAsync(device.Serial, entry.Package, frozen: true);
+        if (result.Success) return result;
+
+        // При явном отказе pm прежнюю запись возвращаем только после проверки состояния устройства.
+        // При обрыве связи неизвестно, успела ли пройти команда — запись сохраняем.
+        try
+        {
+            var installed = await _adb.GetInstalledNamesAsync(device.Serial);
+            var disabled = await _adb.GetDisabledStatesAsync(device.Serial);
+            if (installed.Contains(entry.Package) && !disabled.ContainsKey(entry.Package))
+            {
+                journal.Add(previous ?? entry with { Time = DateTime.Now, Action = "restore" });
+                if (isTv) await _adb.RemoveFromTvJournalAsync(device.Serial, [entry.Package]);
+            }
+        }
+        catch (IOException ex)
+        {
+            AppendLog("! " + ex.Message);
+        }
+        return result;
     }
 
     /// <summary>Сообщение в диалоге о пакетах, которые пропущены из-за защиты.</summary>
@@ -2526,19 +2562,25 @@ public sealed partial class MainWindow : Window
         ChangeJournal? journal = null;
         List<JournalEntry> drifted = [];
         var appliedCount = 0;
+        var checkedState = false;
         await RunBusyAsync(async () =>
         {
             ShowStatus(InfoBarSeverity.Informational, Res.Get("Checking"), Res.Get("CheckingDriftMessage"));
             journal = await GetJournalAsync(device);
             var applied = journal.GetRestorable().Where(j => j.Action is "freeze" or "uninstall").ToList();
             appliedCount = applied.Count;
-            if (applied.Count == 0) return;
+            if (applied.Count == 0)
+            {
+                checkedState = true;
+                return;
+            }
 
             var installed = await _adb.GetInstalledNamesAsync(device.Serial);
             var disabled = await _adb.GetDisabledStatesAsync(device.Serial);
             drifted = applied.Where(j => installed.Contains(j.Package) && (j.Action == "uninstall" || !disabled.ContainsKey(j.Package))).ToList();
+            checkedState = true;
         });
-        if (journal is null) return;
+        if (journal is null || !checkedState) return;
 
         if (drifted.Count == 0)
         {
@@ -2560,18 +2602,19 @@ public sealed partial class MainWindow : Window
         await RunBusyAsync(async () =>
         {
             await journal.EnsureBackupAsync(_adb, device.Serial);
+            var isTv = (await GetPropsAsync(device)).Type == DeviceType.Tv;
             var errors = new List<string>();
             int ok = 0;
             foreach (var j in chosen)
             {
                 ShowStatus(InfoBarSeverity.Informational, Res.Get("Repeating"), j.Label ?? j.Package);
                 var r = j.Action == "freeze"
-                    ? await _adb.SetFrozenAsync(device.Serial, j.Package, frozen: true)
+                    ? await FreezeWithJournalAsync(device, journal, j with { Time = DateTime.Now }, j, isTv)
                     : await _adb.UninstallAsync(device.Serial, new PackageInfo(j.Package, j.System, ""), keepData: false);
                 if (r.Success && (j.Action == "freeze" || r.Text.Contains("Success")))
                 {
                     ok++;
-                    journal.Add(j with { Time = DateTime.Now });
+                    if (j.Action != "freeze") journal.Add(j with { Time = DateTime.Now });
                 }
                 else
                 {

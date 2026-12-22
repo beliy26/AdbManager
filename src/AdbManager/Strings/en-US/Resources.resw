@@ -1614,6 +1614,9 @@ incl. cache: {2}</value>
   <data name="UnknownError" xml:space="preserve">
     <value>unknown error</value>
   </data>
+  <data name="PackageStateReadFailed" xml:space="preserve">
+    <value>Could not read the complete package state. Check the device connection and try again. {0}</value>
+  </data>
   <data name="Unused" xml:space="preserve">
     <value>Unused</value>
   </data>
